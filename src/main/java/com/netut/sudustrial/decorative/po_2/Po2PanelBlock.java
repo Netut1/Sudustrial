@@ -1,4 +1,4 @@
-package com.netut.sudustrial.decorative.soviet_architecture.po_2;
+package com.netut.sudustrial.decorative.po_2;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

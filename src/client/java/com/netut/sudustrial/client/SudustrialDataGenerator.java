@@ -14,5 +14,6 @@ public class SudustrialDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(LootTableProvider::new);
 		pack.addProvider(RecipeProvider::new);
 		pack.addProvider(AdvancementProvider::new);
+		pack.addProvider(BlockTagProvider::new);
 	}
 }

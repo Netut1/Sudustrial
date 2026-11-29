@@ -25,6 +25,11 @@ public class LootTableProvider extends FabricBlockLootSubProvider {
             }
 
             @Override
+            public void dropSlab(Block block) {
+                LootTableProvider.this.add(block, LootTableProvider.this.createSlabItemTable(block));
+            }
+
+            @Override
             public void add(Block block, LootTable.Builder builder) {
                 LootTableProvider.this.add(block, builder);
             }

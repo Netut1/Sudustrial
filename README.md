@@ -41,7 +41,7 @@ types of effects into a single potion. The rest is entirely up to you, your reso
 ## Requirements
 + Minecraft 26.2
 + Fabric Loader 0.19.5
-+ Fabric API
++ Fabric API 0.160.0+26.2 or upper
 
 ## Installation
 1. Install Fabric Loader for Minecraft 26.2.

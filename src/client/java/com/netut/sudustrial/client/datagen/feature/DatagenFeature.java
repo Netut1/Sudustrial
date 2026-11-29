@@ -5,6 +5,7 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootTable;
 
@@ -24,6 +25,14 @@ public interface DatagenFeature {
     interface LootSink {
         void dropSelf(Block block);
 
+        void dropSlab(Block block);
+
         void add(Block block, LootTable.Builder builder);
+    }
+
+    default void blockTags(TagSink tags) {}
+
+    interface TagSink {
+        void add(TagKey<Block> tag, Block block);
     }
 }

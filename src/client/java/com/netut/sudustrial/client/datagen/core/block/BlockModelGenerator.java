@@ -7,8 +7,12 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.Optional;
 
@@ -30,6 +34,7 @@ public final class BlockModelGenerator {
     public static void generate(BlockModelGenerators generator, BlockDefinition definition) {
         Identifier itemModel = switch (definition.type()) {
             case FULL_BLOCK -> generateFullBlock(generator, definition);
+            case ROTATED_FULL_BLOCK -> generateRotatedFullBlock(generator, definition);
             case STAIRS -> generateStairs(generator, definition);
             case SLAB -> generateSlab(generator, definition);
             case CUSTOM -> generateCustom(generator, definition);
@@ -41,32 +46,22 @@ public final class BlockModelGenerator {
     }
 
     private static Identifier generateFullBlock(BlockModelGenerators generator, BlockDefinition definition) {
-        BlockTextures textures = definition.requireTextures();
-        Identifier model = blockId(definition.block());
-
-        TextureMapping mapping = new TextureMapping()
-                .put(TextureSlot.BOTTOM, material(textures.bottom()))
-                .put(TextureSlot.TOP, material(textures.top()))
-                .put(NORTH, material(textures.north()))
-                .put(EAST, material(textures.east()))
-                .put(SOUTH, material(textures.south()))
-                .put(WEST, material(textures.west()))
-                .put(TextureSlot.PARTICLE, material(textures.particle()));
-        ModelTemplate template;
-
-        if (textures.hasOverlay()) {
-            mapping.put(OVERLAY, material(textures.overlay()));
-            template = FULL_BLOCK_OVERLAY_TEMPLATE;
-        }
-        else if (definition.translucent()) {
-            template = FULL_BLOCK_TRANSLUCENT_TEMPLATE;
-        }
-        else {
-            template = FULL_BLOCK_TEMPLATE;
-        }
-
-        template.create(model, mapping, generator.modelOutput);
+        Identifier model = createFullBlockModel(generator, definition);
         generator.blockStateOutput.accept(MultiVariantGenerator.dispatch(definition.block(), BlockModelGenerators.plainVariant(model)));
+        return model;
+    }
+
+    private static Identifier generateRotatedFullBlock(BlockModelGenerators generator, BlockDefinition definition) {
+        Identifier model = createFullBlockModel(generator, definition);
+
+        MultiPartGenerator multipart = MultiPartGenerator.multiPart(definition.block());
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            multipart.with(
+                    BlockModelGenerators.condition().term(BlockStateProperties.HORIZONTAL_FACING, facing),
+                    rotated(BlockModelGenerators.plainVariant(model), quarterTurns(facing) * 90)
+            );
+        }
+        generator.blockStateOutput.accept(multipart);
         return model;
     }
 
@@ -133,5 +128,52 @@ public final class BlockModelGenerator {
 
     private static Material material(Identifier texture) {
         return new Material(texture);
+    }
+
+    private static Identifier createFullBlockModel(BlockModelGenerators generator, BlockDefinition definition) {
+        BlockTextures textures = definition.requireTextures();
+        Identifier model = blockId(definition.block());
+
+        TextureMapping mapping = new TextureMapping()
+                .put(TextureSlot.BOTTOM, material(textures.bottom()))
+                .put(TextureSlot.TOP, material(textures.top()))
+                .put(NORTH, material(textures.north()))
+                .put(EAST, material(textures.east()))
+                .put(SOUTH, material(textures.south()))
+                .put(WEST, material(textures.west()))
+                .put(TextureSlot.PARTICLE, material(textures.particle()));
+        ModelTemplate template;
+
+        if (textures.hasOverlay()) {
+            mapping.put(OVERLAY, material(textures.overlay()));
+            template = FULL_BLOCK_OVERLAY_TEMPLATE;
+        }
+        else if (definition.translucent()) {
+            template = FULL_BLOCK_TRANSLUCENT_TEMPLATE;
+        }
+        else {
+            template = FULL_BLOCK_TEMPLATE;
+        }
+
+        template.create(model, mapping, generator.modelOutput);
+        return model;
+    }
+
+    private static MultiVariant rotated(MultiVariant variant, int degrees) {
+        return switch (((degrees % 360) + 360) % 360) {
+            case 90 -> variant.with(BlockModelGenerators.Y_ROT_90);
+            case 180 -> variant.with(BlockModelGenerators.Y_ROT_180);
+            case 270 -> variant.with(BlockModelGenerators.Y_ROT_270);
+            default -> variant;
+        };
+    }
+
+    private static int quarterTurns(Direction facing) {
+        return switch (facing) {
+            case EAST -> 1;
+            case SOUTH -> 2;
+            case WEST -> 3;
+            default -> 0;
+        };
     }
 }

@@ -2,6 +2,7 @@ package com.netut.sudustrial.client.datagen.core.block;
 
 public enum BlockModelType {
     FULL_BLOCK(true, false),
+    ROTATED_FULL_BLOCK(true, false),
     STAIRS(true, false),
     SLAB(true, true),
     CUSTOM(false, true);

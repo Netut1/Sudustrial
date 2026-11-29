@@ -26,7 +26,7 @@ public record BlockDefinition(Block block, BlockModelType type, @Nullable BlockT
         if (translucent && textures != null && textures.hasOverlay()) {
             throw invalid(name, "translucent cannot be combined with an overlay");
         }
-        if (textures != null && type != BlockModelType.FULL_BLOCK) {
+        if (textures != null && type != BlockModelType.FULL_BLOCK && type != BlockModelType.ROTATED_FULL_BLOCK) {
             if (!textures.hasUniformSides()) {
                 throw invalid(name, type + " supports only one side texture (north, east, south and west must match)");
             }
