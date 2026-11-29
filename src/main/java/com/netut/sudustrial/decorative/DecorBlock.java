@@ -1,6 +1,11 @@
 package com.netut.sudustrial.decorative;
 
+import com.netut.sudustrial.action.GetVanillaColorfulBlocks;
 import com.netut.sudustrial.decorative.standart.material.DecorMaterial;
+import com.netut.sudustrial.decorative.standart.recipe.DecorRecipe;
+import com.netut.sudustrial.decorative.standart.texture.DecorFaces;
+import com.netut.sudustrial.decorative.standart.variant.DecorVariant;
+import net.minecraft.world.item.DyeColor;
 
 /*
  * Запись: ИМЯ(DecorMaterial.МАТЕРИАЛ.props() [.свойство()]...). Всё, кроме материала, необязательно.

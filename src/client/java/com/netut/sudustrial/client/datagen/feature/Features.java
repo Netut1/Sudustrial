@@ -1,5 +1,6 @@
 package com.netut.sudustrial.client.datagen.feature;
 
+import com.netut.sudustrial.client.datagen.feature.concrete.ConcreteFeature;
 import com.netut.sudustrial.client.datagen.feature.decorative.DecorativeFeature;
 import com.netut.sudustrial.client.datagen.feature.nuclear.NuclearAntidoteFeature;
 import com.netut.sudustrial.client.datagen.feature.nuclear.NuclearFeature;
@@ -20,6 +21,7 @@ public final class Features {
             new Po2Feature(),
             new NuclearFeature(),
             new TntFeature(),
+            new ConcreteFeature(),
             new DecorativeFeature()
     );
 

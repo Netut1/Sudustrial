@@ -46,4 +46,172 @@ public class GetVanillaColorfulBlocks {
             case BLACK -> Blocks.CONCRETE_POWDER.black();
         };
     }
+
+    public static Block getVanillaCarpet(DyeColor color){
+        return switch(color){
+            case WHITE -> Blocks.CARPET.white();
+            case ORANGE -> Blocks.CARPET.orange();
+            case MAGENTA -> Blocks.CARPET.magenta();
+            case LIGHT_BLUE -> Blocks.CARPET.lightBlue();
+            case YELLOW -> Blocks.CARPET.yellow();
+            case LIME -> Blocks.CARPET.lime();
+            case PINK -> Blocks.CARPET.pink();
+            case GRAY -> Blocks.CARPET.gray();
+            case LIGHT_GRAY -> Blocks.CARPET.lightGray();
+            case CYAN -> Blocks.CARPET.cyan();
+            case PURPLE -> Blocks.CARPET.purple();
+            case BLUE -> Blocks.CARPET.blue();
+            case BROWN -> Blocks.CARPET.brown();
+            case GREEN -> Blocks.CARPET.green();
+            case RED -> Blocks.CARPET.red();
+            case BLACK -> Blocks.CARPET.black();
+        };
+    }
+
+    public static Block getVanillaWool(DyeColor color){
+        return switch(color){
+            case WHITE -> Blocks.WOOL.white();
+            case ORANGE -> Blocks.WOOL.orange();
+            case MAGENTA -> Blocks.WOOL.magenta();
+            case LIGHT_BLUE -> Blocks.WOOL.lightBlue();
+            case YELLOW -> Blocks.WOOL.yellow();
+            case LIME -> Blocks.WOOL.lime();
+            case PINK -> Blocks.WOOL.pink();
+            case GRAY -> Blocks.WOOL.gray();
+            case LIGHT_GRAY -> Blocks.WOOL.lightGray();
+            case CYAN -> Blocks.WOOL.cyan();
+            case PURPLE -> Blocks.WOOL.purple();
+            case BLUE -> Blocks.WOOL.blue();
+            case BROWN -> Blocks.WOOL.brown();
+            case GREEN -> Blocks.WOOL.green();
+            case RED -> Blocks.WOOL.red();
+            case BLACK -> Blocks.WOOL.black();
+        };
+    }
+
+    public static Block getVanillaGlazedTerracotta(DyeColor color){
+        return switch(color){
+            case WHITE -> Blocks.GLAZED_TERRACOTTA.white();
+            case ORANGE -> Blocks.GLAZED_TERRACOTTA.orange();
+            case MAGENTA -> Blocks.GLAZED_TERRACOTTA.magenta();
+            case LIGHT_BLUE -> Blocks.GLAZED_TERRACOTTA.lightBlue();
+            case YELLOW -> Blocks.GLAZED_TERRACOTTA.yellow();
+            case LIME -> Blocks.GLAZED_TERRACOTTA.lime();
+            case PINK -> Blocks.GLAZED_TERRACOTTA.pink();
+            case GRAY -> Blocks.GLAZED_TERRACOTTA.gray();
+            case LIGHT_GRAY -> Blocks.GLAZED_TERRACOTTA.lightGray();
+            case CYAN -> Blocks.GLAZED_TERRACOTTA.cyan();
+            case PURPLE -> Blocks.GLAZED_TERRACOTTA.purple();
+            case BLUE -> Blocks.GLAZED_TERRACOTTA.blue();
+            case BROWN -> Blocks.GLAZED_TERRACOTTA.brown();
+            case GREEN -> Blocks.GLAZED_TERRACOTTA.green();
+            case RED -> Blocks.GLAZED_TERRACOTTA.red();
+            case BLACK -> Blocks.GLAZED_TERRACOTTA.black();
+        };
+    }
+
+    public static Block getVanillaDyedTerracotta(DyeColor color){
+        return switch(color){
+            case WHITE -> Blocks.DYED_TERRACOTTA.white();
+            case ORANGE -> Blocks.DYED_TERRACOTTA.orange();
+            case MAGENTA -> Blocks.DYED_TERRACOTTA.magenta();
+            case LIGHT_BLUE -> Blocks.DYED_TERRACOTTA.lightBlue();
+            case YELLOW -> Blocks.DYED_TERRACOTTA.yellow();
+            case LIME -> Blocks.DYED_TERRACOTTA.lime();
+            case PINK -> Blocks.DYED_TERRACOTTA.pink();
+            case GRAY -> Blocks.DYED_TERRACOTTA.gray();
+            case LIGHT_GRAY -> Blocks.DYED_TERRACOTTA.lightGray();
+            case CYAN -> Blocks.DYED_TERRACOTTA.cyan();
+            case PURPLE -> Blocks.DYED_TERRACOTTA.purple();
+            case BLUE -> Blocks.DYED_TERRACOTTA.blue();
+            case BROWN -> Blocks.DYED_TERRACOTTA.brown();
+            case GREEN -> Blocks.DYED_TERRACOTTA.green();
+            case RED -> Blocks.DYED_TERRACOTTA.red();
+            case BLACK -> Blocks.DYED_TERRACOTTA.black();
+        };
+    }
+
+    public static Block getVanillaStainedGlass(DyeColor color){
+        return switch(color){
+            case WHITE -> Blocks.STAINED_GLASS.white();
+            case ORANGE -> Blocks.STAINED_GLASS.orange();
+            case MAGENTA -> Blocks.STAINED_GLASS.magenta();
+            case LIGHT_BLUE -> Blocks.STAINED_GLASS.lightBlue();
+            case YELLOW -> Blocks.STAINED_GLASS.yellow();
+            case LIME -> Blocks.STAINED_GLASS.lime();
+            case PINK -> Blocks.STAINED_GLASS.pink();
+            case GRAY -> Blocks.STAINED_GLASS.gray();
+            case LIGHT_GRAY -> Blocks.STAINED_GLASS.lightGray();
+            case CYAN -> Blocks.STAINED_GLASS.cyan();
+            case PURPLE -> Blocks.STAINED_GLASS.purple();
+            case BLUE -> Blocks.STAINED_GLASS.blue();
+            case BROWN -> Blocks.STAINED_GLASS.brown();
+            case GREEN -> Blocks.STAINED_GLASS.green();
+            case RED -> Blocks.STAINED_GLASS.red();
+            case BLACK -> Blocks.STAINED_GLASS.black();
+        };
+    }
+
+    public static Block getVanillaDyedShulkerBox(DyeColor color){
+        return switch(color){
+            case WHITE -> Blocks.DYED_SHULKER_BOX.white();
+            case ORANGE -> Blocks.DYED_SHULKER_BOX.orange();
+            case MAGENTA -> Blocks.DYED_SHULKER_BOX.magenta();
+            case LIGHT_BLUE -> Blocks.DYED_SHULKER_BOX.lightBlue();
+            case YELLOW -> Blocks.DYED_SHULKER_BOX.yellow();
+            case LIME -> Blocks.DYED_SHULKER_BOX.lime();
+            case PINK -> Blocks.DYED_SHULKER_BOX.pink();
+            case GRAY -> Blocks.DYED_SHULKER_BOX.gray();
+            case LIGHT_GRAY -> Blocks.DYED_SHULKER_BOX.lightGray();
+            case CYAN -> Blocks.DYED_SHULKER_BOX.cyan();
+            case PURPLE -> Blocks.DYED_SHULKER_BOX.purple();
+            case BLUE -> Blocks.DYED_SHULKER_BOX.blue();
+            case BROWN -> Blocks.DYED_SHULKER_BOX.brown();
+            case GREEN -> Blocks.DYED_SHULKER_BOX.green();
+            case RED -> Blocks.DYED_SHULKER_BOX.red();
+            case BLACK -> Blocks.DYED_SHULKER_BOX.black();
+        };
+    }
+
+    public static Block getVanillaBed(DyeColor color){
+        return switch(color){
+            case WHITE -> Blocks.BED.white();
+            case ORANGE -> Blocks.BED.orange();
+            case MAGENTA -> Blocks.BED.magenta();
+            case LIGHT_BLUE -> Blocks.BED.lightBlue();
+            case YELLOW -> Blocks.BED.yellow();
+            case LIME -> Blocks.BED.lime();
+            case PINK -> Blocks.BED.pink();
+            case GRAY -> Blocks.BED.gray();
+            case LIGHT_GRAY -> Blocks.BED.lightGray();
+            case CYAN -> Blocks.BED.cyan();
+            case PURPLE -> Blocks.BED.purple();
+            case BLUE -> Blocks.BED.blue();
+            case BROWN -> Blocks.BED.brown();
+            case GREEN -> Blocks.BED.green();
+            case RED -> Blocks.BED.red();
+            case BLACK -> Blocks.BED.black();
+        };
+    }
+
+    public static Block getVanillaStainedGlassPane(DyeColor color){
+        return switch(color){
+            case WHITE -> Blocks.STAINED_GLASS_PANE.white();
+            case ORANGE -> Blocks.STAINED_GLASS_PANE.orange();
+            case MAGENTA -> Blocks.STAINED_GLASS_PANE.magenta();
+            case LIGHT_BLUE -> Blocks.STAINED_GLASS_PANE.lightBlue();
+            case YELLOW -> Blocks.STAINED_GLASS_PANE.yellow();
+            case LIME -> Blocks.STAINED_GLASS_PANE.lime();
+            case PINK -> Blocks.STAINED_GLASS_PANE.pink();
+            case GRAY -> Blocks.STAINED_GLASS_PANE.gray();
+            case LIGHT_GRAY -> Blocks.STAINED_GLASS_PANE.lightGray();
+            case CYAN -> Blocks.STAINED_GLASS_PANE.cyan();
+            case PURPLE -> Blocks.STAINED_GLASS_PANE.purple();
+            case BLUE -> Blocks.STAINED_GLASS_PANE.blue();
+            case BROWN -> Blocks.STAINED_GLASS_PANE.brown();
+            case GREEN -> Blocks.STAINED_GLASS_PANE.green();
+            case RED -> Blocks.STAINED_GLASS_PANE.red();
+            case BLACK -> Blocks.STAINED_GLASS_PANE.black();
+        };
+    }
 }

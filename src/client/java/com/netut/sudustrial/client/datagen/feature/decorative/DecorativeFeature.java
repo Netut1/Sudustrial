@@ -1,7 +1,12 @@
 package com.netut.sudustrial.client.datagen.feature.decorative;
 
 import com.netut.sudustrial.client.datagen.core.DatagenUtils;
-import com.netut.sudustrial.client.datagen.core.block.*;
+import com.netut.sudustrial.client.datagen.core.block.BlockDefinition;
+import com.netut.sudustrial.client.datagen.core.block.BlockModelType;
+import com.netut.sudustrial.client.datagen.core.block.BlockSet;
+import com.netut.sudustrial.client.datagen.core.block.BlockSetRecipes;
+import com.netut.sudustrial.client.datagen.core.block.BlockTextures;
+import com.netut.sudustrial.client.datagen.core.block.BlockVariant;
 import com.netut.sudustrial.client.datagen.feature.DefinitionFeature;
 import com.netut.sudustrial.decorative.DecorCatalog;
 import com.netut.sudustrial.decorative.DecorEntry;

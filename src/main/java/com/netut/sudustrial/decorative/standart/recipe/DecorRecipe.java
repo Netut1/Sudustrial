@@ -2,7 +2,11 @@ package com.netut.sudustrial.decorative.standart.recipe;
 
 import net.minecraft.world.level.ItemLike;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 
 /*
  * Описание рецепта блока. Создаётся фабриками ниже, в рецепт превращает DecorRecipes (датагенератор).

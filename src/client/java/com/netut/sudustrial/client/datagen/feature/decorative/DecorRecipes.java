@@ -14,9 +14,16 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-import static com.netut.sudustrial.client.datagen.core.DatagenUtils.*;
+import static com.netut.sudustrial.client.datagen.core.DatagenUtils.has;
+import static com.netut.sudustrial.client.datagen.core.DatagenUtils.id;
+import static com.netut.sudustrial.client.datagen.core.DatagenUtils.path;
 
 final class DecorRecipes {
     private static final RecipeCategory CATEGORY = RecipeCategory.BUILDING_BLOCKS;
