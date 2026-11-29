@@ -2,8 +2,8 @@ package com.netut.sudustrial.client.datagen.feature.po_2;
 
 import com.netut.sudustrial.client.datagen.core.recipe.RecipeVariants;
 import com.netut.sudustrial.client.datagen.feature.DatagenFeature;
-import com.netut.sudustrial.decorative.soviet_architecture.po_2.Po2Fence;
-import com.netut.sudustrial.decorative.soviet_architecture.po_2.Po2PanelBlock;
+import com.netut.sudustrial.decorative.po_2.Po2Fence;
+import com.netut.sudustrial.decorative.po_2.Po2PanelBlock;
 import com.netut.sudustrial.register.block.decorative.po_2.RegisterPO_2Fence;
 import net.minecraft.advancements.predicates.BlockPredicate;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;

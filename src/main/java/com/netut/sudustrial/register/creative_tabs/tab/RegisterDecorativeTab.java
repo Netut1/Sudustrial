@@ -1,6 +1,8 @@
 package com.netut.sudustrial.register.creative_tabs.tab;
 
 import com.netut.sudustrial.Sudustrial;
+import com.netut.sudustrial.decorative.DecorBlock;
+import com.netut.sudustrial.register.block.decorative.classic.RegisterDecorBlocks;
 import com.netut.sudustrial.register.block.decorative.po_2.RegisterPO_2Fence;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
@@ -23,6 +25,7 @@ public class RegisterDecorativeTab {
             .title(Component.translatable("soviet_architecture_tab.sudustrial"))
             .displayItems((displayParameters, output) -> {
                 output.accept(RegisterPO_2Fence.PO_2_PANEL_ITEM);
+                output.accept(RegisterDecorBlocks.block(DecorBlock.AGED_RED_BRICKS));
             })
             .build();
 

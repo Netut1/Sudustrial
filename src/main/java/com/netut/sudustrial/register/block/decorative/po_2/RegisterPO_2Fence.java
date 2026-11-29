@@ -1,7 +1,7 @@
 package com.netut.sudustrial.register.block.decorative.po_2;
 
 import com.netut.sudustrial.Sudustrial;
-import com.netut.sudustrial.decorative.soviet_architecture.po_2.Po2PanelBlock;
+import com.netut.sudustrial.decorative.po_2.Po2PanelBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;

@@ -1,10 +1,6 @@
 package com.netut.sudustrial.client.datagen.feature;
 
-import com.netut.sudustrial.client.datagen.core.block.BlockDefinition;
-import com.netut.sudustrial.client.datagen.core.block.BlockModelGenerator;
-import com.netut.sudustrial.client.datagen.core.block.BlockSet;
-import com.netut.sudustrial.client.datagen.core.block.BlockSetRecipes;
-import com.netut.sudustrial.client.datagen.core.block.BlockVariant;
+import com.netut.sudustrial.client.datagen.core.block.*;
 import com.netut.sudustrial.client.datagen.core.item.ItemDefinition;
 import com.netut.sudustrial.client.datagen.core.item.ItemModelGenerator;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -50,9 +46,9 @@ public abstract class DefinitionFeature implements DatagenFeature {
     @Override
     public void loot(LootSink loot) {
         for (BlockDefinition definition : allBlockDefinitions()) {
-            if (definition.hasItem()) {
-                loot.dropSelf(definition.block());
-            }
+            if (!definition.hasItem()) continue;
+            if (definition.type() == BlockModelType.SLAB) loot.dropSlab(definition.block());
+            else loot.dropSelf(definition.block());
         }
     }
 

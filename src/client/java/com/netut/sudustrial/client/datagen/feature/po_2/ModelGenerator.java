@@ -1,8 +1,8 @@
 package com.netut.sudustrial.client.datagen.feature.po_2;
 
 import com.netut.sudustrial.register.block.decorative.po_2.RegisterPO_2Fence;
-import com.netut.sudustrial.decorative.soviet_architecture.po_2.Po2Fence;
-import com.netut.sudustrial.decorative.soviet_architecture.po_2.Po2PanelBlock;
+import com.netut.sudustrial.decorative.po_2.Po2Fence;
+import com.netut.sudustrial.decorative.po_2.Po2PanelBlock;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
