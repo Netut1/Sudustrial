@@ -67,11 +67,48 @@ public final class RegisterDecorBlocks {
         return variant(entry, DecorVariant.SLAB);
     }
 
+    public static Block verticalSlab(DecorEntry entry) {
+        return variant(entry, DecorVariant.VERTICAL_SLAB);
+    }
+
+    public static Block verticalStairs(DecorEntry entry) {
+        return variant(entry, DecorVariant.VERTICAL_STAIRS);
+    }
+
+    public static List<Block> variants(DecorEntry entry) {
+        List<Block> result = new ArrayList<>();
+        for (DecorVariant variant : entry.properties().variants()) {
+            result.add(variant(entry, variant));
+        }
+        return result;
+    }
+
     public static List<Block> all(DecorEntry entry) {
         List<Block> result = new ArrayList<>();
         result.add(block(entry));
-        for (DecorVariant variant : entry.properties().variants()) {
-            result.add(variant(entry, variant));
+        result.addAll(variants(entry));
+        return result;
+    }
+
+    public static <E extends Enum<E> & DecorEntry> List<Block> all(Class<E> type) {
+        List<Block> result = new ArrayList<>();
+        for (E entry : type.getEnumConstants()) {
+            result.addAll(all(entry));
+        }
+        return result;
+    }
+
+    public static List<Block> bases() {
+        return List.copyOf(BASE.values());
+    }
+
+    public static List<Block> allOf(DecorVariant variant) {
+        List<Block> result = new ArrayList<>();
+        for (Map<DecorVariant, Block> variants : VARIANTS.values()) {
+            Block block = variants.get(variant);
+            if (block != null) {
+                result.add(block);
+            }
         }
         return result;
     }
@@ -96,7 +133,8 @@ public final class RegisterDecorBlocks {
         return block;
     }
 
-    private static Block register(String name, Function<BlockBehaviour.Properties, ? extends Block> factory, BlockBehaviour.Properties props) {
+    private static Block register(String name, Function<BlockBehaviour.Properties, ? extends Block> factory,
+                                  BlockBehaviour.Properties props) {
         Identifier id = Identifier.fromNamespaceAndPath(Sudustrial.MOD_ID, name);
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);

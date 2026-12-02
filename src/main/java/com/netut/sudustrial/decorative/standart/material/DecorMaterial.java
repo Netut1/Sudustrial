@@ -17,7 +17,7 @@ import java.util.Set;
  */
 public enum DecorMaterial {
     // Стандартные
-    CLASSIC(MapColor.GRASS, SoundType.GRASS, 1.0F, 1.0F, DecorTool.SHOVEL),
+    CLASSIC(MapColor.GRASS, SoundType.GRASS, 1.0F, 1.0F, DecorTool.NONE),
     STONE(MapColor.STONE, SoundType.STONE, 2.0F, 6.0F, DecorTool.PICKAXE),
     WOOD(MapColor.WOOD, SoundType.WOOD, 2.0F, 3.0F, DecorTool.AXE),
     METAL(MapColor.METAL, SoundType.METAL, 3.0F, 6.0F, DecorTool.PICKAXE),

@@ -31,19 +31,18 @@ final class DecorRecipes {
 
     private DecorRecipes() {}
 
-    static void generate(RecipeProvider provider, RecipeOutput output, Block block, DecorRecipe recipe) {
+    static void generate(RecipeProvider provider, RecipeOutput output, Block block, DecorRecipe recipe, String group) {
         Item result = block.asItem();
 
         switch (recipe) {
-            case DecorRecipe.Grid grid -> grid(provider, output, result, grid);
-            case DecorRecipe.Shapeless shapeless -> shapeless(provider, output, result, shapeless);
-            case DecorRecipe.Cooking cooking -> cooking(output, result, cooking);
-            case DecorRecipe.Stonecutting cut ->
-                    provider.stonecutterResultFromBase(CATEGORY, result, cut.input().asItem(), cut.count());
+            case DecorRecipe.Grid grid -> grid(provider, output, result, grid, group);
+            case DecorRecipe.Shapeless shapeless -> shapeless(provider, output, result, shapeless, group);
+            case DecorRecipe.Cooking cooking -> cooking(output, result, cooking, group);
+            case DecorRecipe.Stonecutting cut -> provider.stonecutterResultFromBase(CATEGORY, result, cut.input().asItem(), cut.count());
         }
     }
 
-    private static void grid(RecipeProvider provider, RecipeOutput output, Item result, DecorRecipe.Grid grid) {
+    private static void grid(RecipeProvider provider, RecipeOutput output, Item result, DecorRecipe.Grid grid, String group) {
         List<ItemLike> cells = grid.cells();
 
         int minRow = 3, maxRow = -1, minCol = 3, maxCol = -1;
@@ -79,6 +78,7 @@ final class DecorRecipes {
         }
 
         var builder = provider.shaped(CATEGORY, result, grid.count());
+        builder.group(group);
         for (String row : rows) {
             builder.pattern(row);
         }
@@ -89,8 +89,9 @@ final class DecorRecipes {
         builder.save(output);
     }
 
-    private static void shapeless(RecipeProvider provider, RecipeOutput output, Item result, DecorRecipe.Shapeless recipe) {
+    private static void shapeless(RecipeProvider provider, RecipeOutput output, Item result, DecorRecipe.Shapeless recipe, String group) {
         var builder = provider.shapeless(CATEGORY, result, recipe.count());
+        builder.group(group);
         Set<Item> unlockers = new LinkedHashSet<>();
 
         for (ItemLike ingredient : recipe.ingredients()) {
@@ -103,7 +104,7 @@ final class DecorRecipes {
         builder.save(output, key(path(result) + "_shapeless"));
     }
 
-    private static void cooking(RecipeOutput output, Item result, DecorRecipe.Cooking recipe) {
+    private static void cooking(RecipeOutput output, Item result, DecorRecipe.Cooking recipe, String group) {
         Item input = recipe.input().asItem();
         Ingredient ingredient = Ingredient.of(input);
         float xp = recipe.experience();
@@ -127,7 +128,8 @@ final class DecorRecipes {
             default -> throw new IllegalStateException("Unknown cooker " + recipe.cooker());
         }
 
-        builder.unlockedBy("has_" + path(input), has(input))
+        builder.group(group)
+                .unlockedBy("has_" + path(input), has(input))
                 .save(output, key(path(result) + "_from_" + path(input) + "_" + suffix));
     }
 

@@ -1,6 +1,8 @@
 package com.netut.sudustrial.register.creative_tabs.tab;
 
 import com.netut.sudustrial.Sudustrial;
+import com.netut.sudustrial.decorative.standart.*;
+import com.netut.sudustrial.register.block.decorative.classic.RegisterDecorBlocks;
 import com.netut.sudustrial.register.block.decorative.po_2.RegisterPO_2Fence;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
@@ -18,11 +20,19 @@ public class RegisterDecorativeTab {
             Identifier.fromNamespaceAndPath(Sudustrial.MOD_ID, "decorative_tab")
     );
 
+    /*  RegisterDecorBlocks.variants(X)                  // только варианты X, без куба
+        RegisterDecorBlocks.all(DecorBlock.class)        // куб и варианты у всех констант одного enum
+        RegisterDecorBlocks.allOf(DecorVariant.SLAB)     // все обычные плиты всех блоков
+        RegisterDecorBlocks.bases()                      // все кубы
+        ---.forEach(output::accept);
+    */
+
     public static final CreativeModeTab DECORATIVE_TAB = FabricCreativeModeTab.builder()
             .icon(() -> new ItemStack(RegisterPO_2Fence.PO_2_PANEL_ITEM))
             .title(Component.translatable("soviet_architecture_tab.sudustrial"))
             .displayItems((displayParameters, output) -> {
                 output.accept(RegisterPO_2Fence.PO_2_PANEL_ITEM);
+                RegisterDecorBlocks.all(SovietDecorBlock.class).forEach(output::accept);
             })
             .build();
 

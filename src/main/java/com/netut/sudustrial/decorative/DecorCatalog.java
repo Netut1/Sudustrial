@@ -1,5 +1,7 @@
 package com.netut.sudustrial.decorative;
 
+import com.netut.sudustrial.decorative.standart.*;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -9,7 +11,7 @@ public final class DecorCatalog {
 
     static {
         List<DecorEntry> entries = new ArrayList<>();
-        Collections.addAll(entries, DecorBlock.values());
+        Collections.addAll(entries, SovietDecorBlock.values());
         ALL = Collections.unmodifiableList(entries);
     }
 

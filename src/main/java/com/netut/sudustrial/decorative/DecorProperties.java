@@ -21,15 +21,15 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 /*
- * Все свойства одного декоративного блока в одном объекте (его получает константа DecorBlock).
+ * Все свойства одного декоративного блока в одном объекте (его получает константа SovietDecorBlock).
  * Начинается с материала, остальное необязательно и пишется цепочкой в любом порядке.
  *   DecorMaterial.STONE.props()
- *       .faces(DecorFaces.column("top", "side"))      // текстуры
- *       .stairs().slab()                              // варианты
- *       .rotatable()                                  // направление (или .rotations(DecorRotation. R0, ...))
- *       .tool(DecorTool.PICKAXE, DecorToolLevel.IRON) // инструмент и уровень (или .level(...))
- *       .recipe(() -> DecorRecipe.stonecutting(...))  // рецепты, можно несколько
- *       .light(8).noCollision(true)                   // переопределение значений материала
+ *       .faces(DecorFaces.column("top", "side"))   // текстуры
+ *       .stairs().slab()                           // варианты
+ *       .rotatable()                               // направление (или .rotations(DecorRotation.R0, ...))
+ *       .tool(DecorTool.PICKAXE, DecorToolLevel.IRON)   // инструмент и уровень (или .level(...))
+ *       .recipe(() -> DecorRecipe.stonecutting(...))    // рецепты, можно несколько
+ *       .light(8).noCollision(true)                // переопределение значений материала
  * Свойства материала — значения по умолчанию; всё, что задано здесь, главнее.
  */
 public final class DecorProperties {
@@ -71,6 +71,26 @@ public final class DecorProperties {
 
     public DecorProperties slab() {
         return variants(DecorVariant.SLAB);
+    }
+
+    public DecorProperties verticalSlab() {
+        return variants(DecorVariant.VERTICAL_SLAB);
+    }
+
+    public DecorProperties verticalStairs() {
+        return variants(DecorVariant.VERTICAL_STAIRS);
+    }
+
+    public DecorProperties allVariants() {
+        return variants(DecorVariant.values());
+    }
+
+    public DecorProperties allSlabs() {
+        return variants(DecorVariant.SLAB, DecorVariant.VERTICAL_SLAB);
+    }
+
+    public DecorProperties allStairs() {
+        return variants(DecorVariant.STAIRS, DecorVariant.VERTICAL_STAIRS);
     }
 
     public DecorProperties variants(DecorVariant... variants) {
