@@ -10,9 +10,12 @@ public record DecorFaces(String bottom, String top, String north, String east, S
         return new DecorFaces(texture, texture, texture, texture, texture, texture);
     }
 
-    /* Одинаковые торцы (верх и низ) + одна боковая текстура. */
     public static DecorFaces column(String ends, String side) {
         return new DecorFaces(ends, ends, side, side, side, side);
+    }
+
+    public static DecorFaces onlyTop(String top, String side) {
+        return new DecorFaces(side, top, side, side, side, side);
     }
 
     public static DecorFaces topBottomSide(String top, String bottom, String side) {

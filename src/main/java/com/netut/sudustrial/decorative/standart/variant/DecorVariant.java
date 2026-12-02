@@ -22,6 +22,18 @@ public enum DecorVariant {
         public Block create(Block base, BlockBehaviour.Properties properties) {
             return new SlabBlock(properties);
         }
+    },
+    VERTICAL_SLAB("_vertical_slab") {
+        @Override
+        public Block create(Block base, BlockBehaviour.Properties properties) {
+            return new DecorVerticalSlabBlock(properties);
+        }
+    },
+    VERTICAL_STAIRS("_vertical_stairs") {
+        @Override
+        public Block create(Block base, BlockBehaviour.Properties properties) {
+            return new DecorVerticalStairsBlock(properties);
+        }
     };
 
     private final String suffix;
