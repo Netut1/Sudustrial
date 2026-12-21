@@ -1,4 +1,4 @@
-<img src="src/main/resources/assets/sudustrial/icon.png" width="100%" alt="Sudustrial Icon">
+<img src="src/main/resources/assets/sudustrial/icon.png" width="512" alt="Sudustrial Icon">
 
 # Sudustrial
 
@@ -9,9 +9,16 @@ It was created to experiment with various game mechanics and offers a way to exp
 gameplay experience.
 
 ## Table of Contents
++ Gratitude
 + Overview
 + Requirements
 + Installation
+
+## Gratitude
+Thanks to all the creators of these mods for their implementation ideas and texture references.
++ RussianBlocks - VARJAGS
++ SovietBalbescraft - BalbesMods
++ New-Soviet-Era - Andrew_7_1 (Ethyl)
 
 ## Overview
 A Fabric mod for Minecraft built around one idea: make something interesting. It's a party of

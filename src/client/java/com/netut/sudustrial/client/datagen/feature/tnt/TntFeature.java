@@ -10,18 +10,19 @@ import java.util.List;
 import java.util.function.Consumer;
 
 public final class TntFeature extends DefinitionFeature {
+    private final TntCatalog catalog = TntCatalog.load();
     @Override
     protected List<BlockDefinition> blocks() {
-        return TntBlocks.definitions(TntCatalog.load());
+        return TntBlocks.definitions(catalog);
     }
 
     @Override
     public void recipes(RecipeProvider provider, RecipeOutput output) {
-        RecipeGenerator.generate(provider, output, TntCatalog.load());
+        RecipeGenerator.generate(provider, output, catalog);
     }
 
     @Override
     public void advancements(Consumer<AdvancementHolder> consumer) {
-        TntStages.generate(consumer, TntCatalog.load());
+        TntStages.generate(consumer, catalog);
     }
 }

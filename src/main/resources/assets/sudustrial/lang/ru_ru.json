@@ -1034,5 +1034,8 @@
   "block.sudustrial.black_concrete_powder_stairs": "Чёрные цементные ступени",
   "item.sudustrial.black_concrete_powder_stairs": "Чёрные цементные ступени",
   "block.sudustrial.black_concrete_powder_slab": "Чёрный цементный полублок",
-  "item.sudustrial.black_concrete_powder_slab": "Чёрный цементный полублок"
+  "item.sudustrial.black_concrete_powder_slab": "Чёрный цементный полублок",
+
+  "block.sudustrial.red_soviet_bricks": "Красные советские кирпичи",
+  "item.sudustrial.red_soviet_bricks": "Красные советские кирпичи"
 }
