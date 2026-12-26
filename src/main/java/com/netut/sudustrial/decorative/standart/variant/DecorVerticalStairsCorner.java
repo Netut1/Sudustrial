@@ -2,17 +2,32 @@ package com.netut.sudustrial.decorative.standart.variant;
 
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import org.jspecify.annotations.NonNull;
 
 public enum DecorVerticalStairsCorner implements StringRepresentable {
-    NORTH_EAST("north_east"),
-    SOUTH_EAST("south_east"),
-    SOUTH_WEST("south_west"),
-    NORTH_WEST("north_west");
+    NORTH_EAST("north_east", Direction.NORTH, Direction.EAST),
+    SOUTH_EAST("south_east", Direction.SOUTH, Direction.EAST),
+    SOUTH_WEST("south_west", Direction.SOUTH, Direction.WEST),
+    NORTH_WEST("north_west", Direction.NORTH, Direction.WEST);
 
     private final String name;
+    private final Direction first;
+    private final Direction second;
 
-    DecorVerticalStairsCorner(String name) {
+    DecorVerticalStairsCorner(String name, Direction first, Direction second) {
         this.name = name;
+        this.first = first;
+        this.second = second;
+    }
+
+    public DecorVerticalStairsCorner rotate(Rotation rotation) {
+        return of(rotation.rotate(first), rotation.rotate(second));
+    }
+
+    public DecorVerticalStairsCorner mirror(Mirror mirror) {
+        return of(mirror.mirror(first), mirror.mirror(second));
     }
 
     public int quarterTurns() {
@@ -33,7 +48,7 @@ public enum DecorVerticalStairsCorner implements StringRepresentable {
     }
 
     @Override
-    public String getSerializedName() {
+    public @NonNull String getSerializedName() {
         return name;
     }
 }

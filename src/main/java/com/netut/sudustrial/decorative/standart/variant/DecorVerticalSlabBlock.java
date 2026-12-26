@@ -2,12 +2,27 @@ package com.netut.sudustrial.decorative.standart.variant;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -15,9 +30,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
-public class DecorVerticalSlabBlock extends Block {
+public class DecorVerticalSlabBlock extends Block implements SimpleWaterloggedBlock {
     public static final EnumProperty<DecorVerticalSlabType> TYPE =
             EnumProperty.create("type", DecorVerticalSlabType.class);
+    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     private static final VoxelShape NORTH_SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 16.0, 8.0);
     private static final VoxelShape EAST_SHAPE = Block.box(8.0, 0.0, 0.0, 16.0, 16.0, 16.0);
@@ -26,13 +42,15 @@ public class DecorVerticalSlabBlock extends Block {
 
     public DecorVerticalSlabBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(TYPE, DecorVerticalSlabType.NORTH));
+        registerDefaultState(stateDefinition.any()
+                .setValue(TYPE, DecorVerticalSlabType.NORTH)
+                .setValue(WATERLOGGED, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.@NonNull Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(TYPE);
+        builder.add(TYPE, WATERLOGGED);
     }
 
     @Override
@@ -56,9 +74,12 @@ public class DecorVerticalSlabBlock extends Block {
     public @Nullable BlockState getStateForPlacement(@NonNull BlockPlaceContext context) {
         BlockState existing = context.getLevel().getBlockState(context.getClickedPos());
         if (existing.is(this)) {
-            return existing.setValue(TYPE, DecorVerticalSlabType.DOUBLE);
+            // Двойная плита, как и ванильная, воду не держит
+            return existing.setValue(TYPE, DecorVerticalSlabType.DOUBLE).setValue(WATERLOGGED, false);
         }
-        return defaultBlockState().setValue(TYPE, sideFor(context));
+        return defaultBlockState()
+                .setValue(TYPE, sideFor(context))
+                .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER);
     }
 
     @Override
@@ -72,6 +93,54 @@ public class DecorVerticalSlabBlock extends Block {
         }
         Direction occupied = type.direction();
         return occupied != null && context.getClickedFace() == occupied.getOpposite();
+    }
+
+    @Override
+    protected @NonNull FluidState getFluidState(@NonNull BlockState state) {
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    }
+
+    @Override
+    protected @NonNull BlockState updateShape(@NonNull BlockState state, @NonNull LevelReader level,
+                                              @NonNull ScheduledTickAccess ticks, @NonNull BlockPos pos,
+                                              @NonNull Direction directionToNeighbour, @NonNull BlockPos neighbourPos,
+                                              @NonNull BlockState neighbourState, @NonNull RandomSource random) {
+        if (state.getValue(WATERLOGGED)) {
+            ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+        return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+    }
+
+    @Override
+    public boolean canPlaceLiquid(@Nullable LivingEntity user, @NonNull BlockGetter level, @NonNull BlockPos pos,
+                                  @NonNull BlockState state, @NonNull Fluid type) {
+        return state.getValue(TYPE) != DecorVerticalSlabType.DOUBLE
+                && SimpleWaterloggedBlock.super.canPlaceLiquid(user, level, pos, state, type);
+    }
+
+    @Override
+    public boolean placeLiquid(@NonNull LevelAccessor level, @NonNull BlockPos pos, @NonNull BlockState state,
+                               @NonNull FluidState fluidState) {
+        return state.getValue(TYPE) != DecorVerticalSlabType.DOUBLE
+                && SimpleWaterloggedBlock.super.placeLiquid(level, pos, state, fluidState);
+    }
+
+    @Override
+    protected boolean isPathfindable(@NonNull BlockState state, @NonNull PathComputationType type) {
+        return type == PathComputationType.WATER && state.getFluidState().is(FluidTags.WATER);
+    }
+
+    // Поворот и отражение структур. У двойной плиты стороны нет
+    @Override
+    protected @NonNull BlockState rotate(@NonNull BlockState state, @NonNull Rotation rotation) {
+        Direction side = state.getValue(TYPE).direction();
+        return side == null ? state : state.setValue(TYPE, DecorVerticalSlabType.of(rotation.rotate(side)));
+    }
+
+    @Override
+    protected @NonNull BlockState mirror(@NonNull BlockState state, @NonNull Mirror mirror) {
+        Direction side = state.getValue(TYPE).direction();
+        return side == null ? state : state.setValue(TYPE, DecorVerticalSlabType.of(mirror.mirror(side)));
     }
 
     private static DecorVerticalSlabType sideFor(BlockPlaceContext context) {

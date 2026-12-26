@@ -11,6 +11,7 @@ public final class DecorCatalog {
 
     static {
         List<DecorEntry> entries = new ArrayList<>();
+        Collections.addAll(entries, ConcreteDecorBlock.values());
         Collections.addAll(entries, SovietDecorBlock.values());
         ALL = Collections.unmodifiableList(entries);
     }
