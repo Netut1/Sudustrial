@@ -14,9 +14,12 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -30,6 +33,8 @@ import java.util.function.Supplier;
  *       .tool(DecorTool.PICKAXE, DecorToolLevel.IRON)   // инструмент и уровень (или .level(...))
  *       .recipe(() -> DecorRecipe.stonecutting(...))    // рецепты, можно несколько
  *       .light(8).noCollision(true)                // переопределение значений материала
+ *       .vanillaBase(Blocks.STONE)                 // куб уже есть в игре: регистрируются только варианты
+ *       .behavior(DecorVariant.SLAB, (base, p) -> ...) // свой класс блока для одного варианта
  * Свойства материала — значения по умолчанию; всё, что задано здесь, главнее.
  */
 public final class DecorProperties {
@@ -51,6 +56,9 @@ public final class DecorProperties {
     private @Nullable Float resistance;
 
     private @Nullable Function<BlockBehaviour.Properties, ? extends Block> behavior;
+    private final Map<DecorVariant, BiFunction<Block, BlockBehaviour.Properties, ? extends Block>> variantBehaviors =
+            new EnumMap<>(DecorVariant.class);
+    private @Nullable Block vanillaBase;
 
     private DecorProperties(DecorMaterial material) {
         this.material = material;
@@ -159,6 +167,23 @@ public final class DecorProperties {
         return this;
     }
 
+    /* Свой класс для одного варианта: получает базовый блок и свойства. */
+    public DecorProperties behavior(DecorVariant variant,
+                                    BiFunction<Block, BlockBehaviour.Properties, ? extends Block> factory) {
+        variantBehaviors.put(variant, factory);
+        return this;
+    }
+
+    /*
+     * Базовый куб уже существует (ваниль): он не регистрируется и для него ничего не генерируется.
+     * Варианты копируют свойства этого блока, а текстура по умолчанию — <namespace>:block/<id базы>.
+     * От материала здесь нужен только инструмент.
+     */
+    public DecorProperties vanillaBase(Block block) {
+        this.vanillaBase = block;
+        return this;
+    }
+
     public DecorMaterial material() {
         return material;
     }
@@ -227,6 +252,14 @@ public final class DecorProperties {
         return behavior;
     }
 
+    public @Nullable BiFunction<Block, BlockBehaviour.Properties, ? extends Block> variantBehavior(DecorVariant variant) {
+        return variantBehaviors.get(variant);
+    }
+
+    public @Nullable Block vanillaBase() {
+        return vanillaBase;
+    }
+
     public BlockBehaviour.Properties blockProperties() {
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
                 .mapColor(material.mapColor())
@@ -251,6 +284,25 @@ public final class DecorProperties {
 
     public void validate(DecorEntry entry) {
         boolean hasVariants = !variants.isEmpty();
+
+        if (!variants.containsAll(variantBehaviors.keySet())) {
+            throw invalid(entry, "behavior задан для варианта, который не объявлен");
+        }
+        if (vanillaBase != null) {
+            if (!hasVariants) {
+                throw invalid(entry, "с vanillaBase нужен хотя бы один вариант, иначе регистрировать нечего");
+            }
+            if (isRotatable() || behavior != null) {
+                throw invalid(entry, "с vanillaBase куб не создаётся: направление и behavior куба неприменимы");
+            }
+            if (translucent != null || noOcclusion != null || noCollision != null
+                    || light != null || hardness != null || resistance != null) {
+                throw invalid(entry, "с vanillaBase свойства копируются у базы: переопределять их нельзя");
+            }
+            if (!recipes.isEmpty()) {
+                throw invalid(entry, "с vanillaBase нельзя задавать recipe: он заменил бы ванильный рецепт");
+            }
+        }
 
         if (isRotatable() && hasVariants) {
             throw invalid(entry, "направление нельзя сочетать со ступенями и плитами");

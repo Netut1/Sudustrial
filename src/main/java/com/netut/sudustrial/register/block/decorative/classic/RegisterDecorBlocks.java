@@ -37,13 +37,17 @@ public final class RegisterDecorBlocks {
             DecorProperties properties = entry.properties();
             properties.validate(entry);
 
-            Block base = register(entry.id(), baseFactory(properties), properties.blockProperties());
+            Block vanillaBase = properties.vanillaBase();
+            Block base = vanillaBase != null
+                    ? vanillaBase
+                    : register(entry.id(), baseFactory(properties), properties.blockProperties());
             BASE.put(entry, base);
 
             Map<DecorVariant, Block> variants = new EnumMap<>(DecorVariant.class);
             for (DecorVariant variant : properties.variants()) {
+                var behavior = properties.variantBehavior(variant);
                 variants.put(variant, register(entry.id() + variant.suffix(),
-                        p -> variant.create(base, p),
+                        p -> behavior != null ? behavior.apply(base, p) : variant.create(base, p),
                         variant.properties(base)));
             }
             VARIANTS.put(entry, variants);
@@ -83,9 +87,12 @@ public final class RegisterDecorBlocks {
         return result;
     }
 
+    /* Только блоки мода: ванильная база (vanillaBase) сюда не входит. */
     public static List<Block> all(DecorEntry entry) {
         List<Block> result = new ArrayList<>();
-        result.add(block(entry));
+        if (entry.properties().vanillaBase() == null) {
+            result.add(block(entry));
+        }
         result.addAll(variants(entry));
         return result;
     }
@@ -99,7 +106,13 @@ public final class RegisterDecorBlocks {
     }
 
     public static List<Block> bases() {
-        return List.copyOf(BASE.values());
+        List<Block> result = new ArrayList<>();
+        BASE.forEach((entry, block) -> {
+            if (entry.properties().vanillaBase() == null) {
+                result.add(block);
+            }
+        });
+        return result;
     }
 
     public static List<Block> allOf(DecorVariant variant) {
