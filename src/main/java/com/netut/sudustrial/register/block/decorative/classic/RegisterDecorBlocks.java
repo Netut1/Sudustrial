@@ -1,12 +1,12 @@
 package com.netut.sudustrial.register.block.decorative.classic;
 
 import com.netut.sudustrial.Sudustrial;
-import com.netut.sudustrial.decorative.DecorCatalog;
-import com.netut.sudustrial.decorative.DecorEntry;
-import com.netut.sudustrial.decorative.DecorProperties;
-import com.netut.sudustrial.decorative.standart.rotation.DecorRotatedBlock;
-import com.netut.sudustrial.decorative.standart.rotation.DecorRotation;
-import com.netut.sudustrial.decorative.standart.variant.DecorVariant;
+import com.netut.sudustrial.decorative.block.DecorCatalog;
+import com.netut.sudustrial.decorative.block.DecorEntry;
+import com.netut.sudustrial.decorative.block.DecorProperties;
+import com.netut.sudustrial.decorative.block.standart.rotation.DecorRotatedBlock;
+import com.netut.sudustrial.decorative.block.standart.rotation.DecorRotation;
+import com.netut.sudustrial.decorative.block.standart.variant.DecorVariant;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;

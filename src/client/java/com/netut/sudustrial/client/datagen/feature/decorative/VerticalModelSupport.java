@@ -1,6 +1,6 @@
 package com.netut.sudustrial.client.datagen.feature.decorative;
 
-import com.netut.sudustrial.decorative.standart.texture.DecorFaces;
+import com.netut.sudustrial.decorative.block.standart.texture.DecorFaces;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.model.ModelTemplate;

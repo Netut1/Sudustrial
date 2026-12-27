@@ -1,6 +1,6 @@
 package com.netut.sudustrial.client.datagen.feature.decorative;
 
-import com.netut.sudustrial.decorative.standart.recipe.DecorRecipe;
+import com.netut.sudustrial.decorative.block.standart.recipe.DecorRecipe;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;

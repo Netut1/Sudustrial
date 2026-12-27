@@ -1,6 +1,6 @@
 package com.netut.sudustrial.concrete;
 
-import com.netut.sudustrial.decorative.standart.variant.DecorVerticalStairsBlock;
+import com.netut.sudustrial.decorative.block.standart.variant.DecorVerticalStairsBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;

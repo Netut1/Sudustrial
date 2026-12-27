@@ -1,11 +1,11 @@
 package com.netut.sudustrial.client.datagen.feature.decorative;
 
 import com.netut.sudustrial.client.datagen.core.DatagenUtils;
-import com.netut.sudustrial.decorative.DecorCatalog;
-import com.netut.sudustrial.decorative.DecorEntry;
-import com.netut.sudustrial.decorative.standart.variant.DecorVariant;
-import com.netut.sudustrial.decorative.standart.variant.DecorVerticalSlabBlock;
-import com.netut.sudustrial.decorative.standart.variant.DecorVerticalSlabType;
+import com.netut.sudustrial.decorative.block.DecorCatalog;
+import com.netut.sudustrial.decorative.block.DecorEntry;
+import com.netut.sudustrial.decorative.block.standart.variant.DecorVariant;
+import com.netut.sudustrial.decorative.block.standart.variant.DecorVerticalSlabBlock;
+import com.netut.sudustrial.decorative.block.standart.variant.DecorVerticalSlabType;
 import com.netut.sudustrial.register.block.decorative.classic.RegisterDecorBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
