@@ -1,7 +1,7 @@
 package com.netut.sudustrial.client.datagen.feature.decorative;
 
-import com.netut.sudustrial.decorative.DecorEntry;
-import com.netut.sudustrial.decorative.standart.variant.DecorVariant;
+import com.netut.sudustrial.decorative.block.DecorEntry;
+import com.netut.sudustrial.decorative.block.standart.variant.DecorVariant;
 
 import java.util.Locale;
 
