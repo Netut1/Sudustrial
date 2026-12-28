@@ -19,10 +19,10 @@ public enum BrickDecorBlock implements DecorEntry {
 
     BIG_SAND_BRICKS(brick()),
     BLUE_BRICKS(brick()),
-    CRACKED_BLUE_BRICKS(brick()),
+    CRACKED_BLUE_BRICKS(brick().randomLooks(3)),
     CRACKED_DIORITE_BRICKS(brick()),
     CRACKED_GREEN_BRICKS_MIXED(brick()),
-    CRACKED_LIGHT_BLUE_BRICKS(brick()),
+    CRACKED_LIGHT_BLUE_BRICKS(brick().randomLooks(3)),
     CRACKED_PALE_YELLOW_BRICKS(brick()),
     CRACKED_RED_BRICKS(brick()),
     CRACKED_SAND_BRICKS(brick()),
@@ -49,8 +49,7 @@ public enum BrickDecorBlock implements DecorEntry {
     SAND_BRICKS(brick()),
     TUFF_BRICKS(brick()),
     WHITE_SOVIET_BRICKS(brick()),
-    WHITEWASHED_BRICKS(brick())
-    ;
+    WHITEWASHED_BRICKS(brick());
 
     private final DecorProperties properties;
 

@@ -59,6 +59,7 @@ public final class DecorProperties {
     private final Map<DecorVariant, BiFunction<Block, BlockBehaviour.Properties, ? extends Block>> variantBehaviors =
             new EnumMap<>(DecorVariant.class);
     private @Nullable Block vanillaBase;
+    private int looks = 1;
 
     private DecorProperties(DecorMaterial material) {
         this.material = material;
@@ -184,6 +185,19 @@ public final class DecorProperties {
         return this;
     }
 
+    /*
+     * Куб со случайным видом: count моделей, игра выбирает одну по координатам.
+     * Текстуры: <id>, <id>_2, <id>_3 и так далее. Ступени и плиты берут первую.
+     */
+    public DecorProperties randomLooks(int count) {
+        this.looks = count;
+        return this;
+    }
+
+    public int looks() {
+        return looks;
+    }
+
     public DecorMaterial material() {
         return material;
     }
@@ -304,6 +318,12 @@ public final class DecorProperties {
             }
         }
 
+        if (looks < 1) {
+            throw invalid(entry, "randomLooks: видов должно быть не меньше одного");
+        }
+        if (looks > 1 && (isRotatable() || behavior != null || vanillaBase != null || isTranslucent())) {
+            throw invalid(entry, "randomLooks работает только с простым непрозрачным кубом");
+        }
         if (isRotatable() && hasVariants) {
             throw invalid(entry, "направление нельзя сочетать со ступенями и плитами");
         }

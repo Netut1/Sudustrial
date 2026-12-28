@@ -40,8 +40,7 @@ public enum WoodDecorBlock implements DecorEntry {
     PINE_FLOORBOARDS(parquet().faces(DecorFaces.topBottomSide("pine_floorboards", "pine_floorboards", "pine_floorboards_side"))),
     SEPARATED_OAK_PARQUET(parquet()),
     SMOOTH_WOOD(wood()),
-    SPRUCE_JUNGLE_CARVED_PARQUET(parquet())
-    ;
+    SPRUCE_JUNGLE_CARVED_PARQUET(parquet());
 
     private final DecorProperties properties;
 

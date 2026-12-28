@@ -18,8 +18,7 @@ public enum LinoleumDecorBlock implements DecorEntry {
     GREEN_LINOLEUM(linoleum()),
     ORANGE_LINOLEUM(linoleum()),
     RED_LINOLEUM(linoleum()),
-    YELLOW_RED_LINOLEUM(linoleum())
-    ;
+    YELLOW_RED_LINOLEUM(linoleum());
 
     private final DecorProperties properties;
 
