@@ -118,7 +118,7 @@ public final class DecorativeFeature extends DefinitionFeature {
             // Рецепты самого куба, заданные в enum. Группа: <enum>_blocks
             String blocksGroup = DecorRecipeGroups.of(entry, DecorRecipeGroups.Kind.BLOCKS);
             for (DecorRecipe recipe : properties.recipes()) {
-                DecorRecipes.generate(provider, output, base, recipe, blocksGroup);
+                DecorRecipes.generate(provider, output, base, recipe, blocksGroup, RecipeCategory.BUILDING_BLOCKS);
             }
         }
     }
