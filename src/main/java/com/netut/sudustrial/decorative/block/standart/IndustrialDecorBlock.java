@@ -20,8 +20,7 @@ public enum IndustrialDecorBlock implements DecorEntry {
     PURPLE_WARNING(warning()),
     RED_WARNING(warning()),
     RUSTY_METAL(metal()),
-    YELLOW_WARNING(warning())
-    ;
+    YELLOW_WARNING(warning());
 
     private final DecorProperties properties;
 

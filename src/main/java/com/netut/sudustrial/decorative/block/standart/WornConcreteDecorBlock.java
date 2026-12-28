@@ -35,8 +35,7 @@ public enum WornConcreteDecorBlock implements DecorEntry {
     WEATHERED_ORANGE_CONCRETE(concrete()),
     WEATHERED_RED_CONCRETE(concrete()),
     WEATHERED_WHITE_CONCRETE(concrete()),
-    WEATHERED_YELLOW_CONCRETE(concrete())
-    ;
+    WEATHERED_YELLOW_CONCRETE(concrete());
 
     private final DecorProperties properties;
 

@@ -42,6 +42,8 @@ public final class DecorativeFeature extends DefinitionFeature {
 
             if (properties.vanillaBase() != null) {
                 // Куб ванильный: ни модели, ни предмета, ни лута для него не генерируем
+            } else if (DecorCubeModels.handles(entry)) {
+                // Плинтус или случайный вид: модель в blockModels(), лут в loot()
             } else if (properties.isRotatable()) {
                 result.add(new BlockDefinition(base, BlockModelType.ROTATED_FULL_BLOCK, textures));
             } else {
@@ -73,6 +75,7 @@ public final class DecorativeFeature extends DefinitionFeature {
     @Override
     public void blockModels(BlockModelGenerators generator) {
         super.blockModels(generator);
+        DecorCubeModels.generate(generator);
         VerticalSlabModels.generate(generator);
         VerticalStairsModels.generate(generator);
     }
@@ -82,6 +85,9 @@ public final class DecorativeFeature extends DefinitionFeature {
         super.loot(loot);
 
         for (DecorEntry entry : DecorCatalog.all()) {
+            if (DecorCubeModels.handles(entry)) {
+                loot.dropSelf(RegisterDecorBlocks.block(entry));
+            }
             if (entry.has(DecorVariant.VERTICAL_SLAB)) {
                 loot.dropSlab(RegisterDecorBlocks.verticalSlab(entry));
             }

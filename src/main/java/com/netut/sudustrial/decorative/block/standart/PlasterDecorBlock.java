@@ -11,8 +11,7 @@ public enum PlasterDecorBlock implements DecorEntry {
     GREY_PLASTER(plaster()),
     VERY_CRACKED_WHITEWASH(plaster()),
     WHITE_PLASTER(plaster()),
-    WHITEWASH(plaster())
-    ;
+    WHITEWASH(plaster());
 
     private final DecorProperties properties;
 

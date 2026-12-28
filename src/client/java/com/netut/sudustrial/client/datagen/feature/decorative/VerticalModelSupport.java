@@ -1,5 +1,6 @@
 package com.netut.sudustrial.client.datagen.feature.decorative;
 
+import com.netut.sudustrial.decorative.block.DecorEntry;
 import com.netut.sudustrial.decorative.block.standart.texture.DecorFaces;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
@@ -38,6 +39,11 @@ final class VerticalModelSupport {
                 .put(SOUTH, material(faces.south()))
                 .put(WEST, material(faces.west()))
                 .put(TextureSlot.PARTICLE, north);
+    }
+
+    /* Стороны с плинтусом, снизу его торец, сверху обычные обои. */
+    static DecorFaces baseboardFaces(DecorEntry entry) {
+        return DecorFaces.topBottomSide(entry.id(), entry.id() + "_baseboard_bottom", entry.id() + "_baseboard");
     }
 
     static MultiVariant rotated(MultiVariant variant, int degrees) {

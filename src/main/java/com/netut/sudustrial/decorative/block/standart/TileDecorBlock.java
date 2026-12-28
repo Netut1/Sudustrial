@@ -10,7 +10,7 @@ public enum TileDecorBlock implements DecorEntry {
     BIG_DIORITE_TILES(tile()),
     BIG_GRANITE_TILES(tile()),
     BIG_GREEN_TILES(tile()),
-    BIG_GREEN_TILES_CRACKED(tile()),
+    BIG_GREEN_TILES_CRACKED(tile().randomLooks(3)),
     BIG_SAND_TILES(tile()),
     BIG_TUFF_TILES(tile()),
     BLUE_MOSAIC_FLOOR(tile()),
@@ -92,8 +92,7 @@ public enum TileDecorBlock implements DecorEntry {
     VARIATED_LIGHT_BLUE_TILES(tile()),
     VARIATED_TEAL_TILES(tile()),
     VARIATED_WHITE_TILES(tile()),
-    WHITE_TILES(tile())
-    ;
+    WHITE_TILES(tile());
 
     private final DecorProperties properties;
 
