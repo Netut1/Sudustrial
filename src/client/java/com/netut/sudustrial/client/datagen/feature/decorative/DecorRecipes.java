@@ -12,7 +12,6 @@ import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -26,23 +25,21 @@ import static com.netut.sudustrial.client.datagen.core.DatagenUtils.id;
 import static com.netut.sudustrial.client.datagen.core.DatagenUtils.path;
 
 final class DecorRecipes {
-    private static final RecipeCategory CATEGORY = RecipeCategory.BUILDING_BLOCKS;
-    private static final CookingBookCategory COOKING_BOOK_CATEGORY = CookingBookCategory.BLOCKS;
-
     private DecorRecipes() {}
 
-    static void generate(RecipeProvider provider, RecipeOutput output, Block block, DecorRecipe recipe, String group) {
-        Item result = block.asItem();
-
+    // category: BUILDING_BLOCKS для блоков, MISC для предметов
+    static void generate(RecipeProvider provider, RecipeOutput output, ItemLike resultItem, DecorRecipe recipe,
+                         String group, RecipeCategory category) {
+        Item result = resultItem.asItem();
         switch (recipe) {
-            case DecorRecipe.Grid grid -> grid(provider, output, result, grid, group);
-            case DecorRecipe.Shapeless shapeless -> shapeless(provider, output, result, shapeless, group);
-            case DecorRecipe.Cooking cooking -> cooking(output, result, cooking, group);
-            case DecorRecipe.Stonecutting cut -> provider.stonecutterResultFromBase(CATEGORY, result, cut.input().asItem(), cut.count());
+            case DecorRecipe.Grid grid -> grid(provider, output, result, grid, group, category);
+            case DecorRecipe.Shapeless shapeless -> shapeless(provider, output, result, shapeless, group, category);
+            case DecorRecipe.Cooking cooking -> cooking(output, result, cooking, group, category);
+            case DecorRecipe.Stonecutting cut -> provider.stonecutterResultFromBase(category, result, cut.input().asItem(), cut.count());
         }
     }
 
-    private static void grid(RecipeProvider provider, RecipeOutput output, Item result, DecorRecipe.Grid grid, String group) {
+    private static void grid(RecipeProvider provider, RecipeOutput output, Item result, DecorRecipe.Grid grid, String group, RecipeCategory category) {
         List<ItemLike> cells = grid.cells();
 
         int minRow = 3, maxRow = -1, minCol = 3, maxCol = -1;
@@ -77,7 +74,7 @@ final class DecorRecipes {
             rows.add(line.toString());
         }
 
-        var builder = provider.shaped(CATEGORY, result, grid.count());
+        var builder = provider.shaped(category, result, grid.count());
         builder.group(group);
         for (String row : rows) {
             builder.pattern(row);
@@ -89,8 +86,8 @@ final class DecorRecipes {
         builder.save(output);
     }
 
-    private static void shapeless(RecipeProvider provider, RecipeOutput output, Item result, DecorRecipe.Shapeless recipe, String group) {
-        var builder = provider.shapeless(CATEGORY, result, recipe.count());
+    private static void shapeless(RecipeProvider provider, RecipeOutput output, Item result, DecorRecipe.Shapeless recipe, String group, RecipeCategory category) {
+        var builder = provider.shapeless(category, result, recipe.count());
         builder.group(group);
         Set<Item> unlockers = new LinkedHashSet<>();
 
@@ -104,25 +101,26 @@ final class DecorRecipes {
         builder.save(output, key(path(result) + "_shapeless"));
     }
 
-    private static void cooking(RecipeOutput output, Item result, DecorRecipe.Cooking recipe, String group) {
+    private static void cooking(RecipeOutput output, Item result, DecorRecipe.Cooking recipe, String group, RecipeCategory category) {
         Item input = recipe.input().asItem();
         Ingredient ingredient = Ingredient.of(input);
         float xp = recipe.experience();
         int ticks = recipe.ticks();
 
+        CookingBookCategory book = category == RecipeCategory.MISC ? CookingBookCategory.MISC : CookingBookCategory.BLOCKS;
         SimpleCookingRecipeBuilder builder;
         String suffix;
         switch (recipe.cooker()) {
             case FURNACE -> {
-                builder = SimpleCookingRecipeBuilder.smelting(ingredient, CATEGORY, COOKING_BOOK_CATEGORY, result, xp, ticks);
+                builder = SimpleCookingRecipeBuilder.smelting(ingredient, category, book, result, xp, ticks);
                 suffix = "smelting";
             }
             case BLAST_FURNACE -> {
-                builder = SimpleCookingRecipeBuilder.blasting(ingredient, CATEGORY, COOKING_BOOK_CATEGORY, result, xp, ticks);
+                builder = SimpleCookingRecipeBuilder.blasting(ingredient, category, book, result, xp, ticks);
                 suffix = "blasting";
             }
             case SMOKER -> {
-                builder = SimpleCookingRecipeBuilder.smoking(ingredient, CATEGORY, result, xp, ticks);
+                builder = SimpleCookingRecipeBuilder.smoking(ingredient, category, result, xp, ticks);
                 suffix = "smoking";
             }
             default -> throw new IllegalStateException("Unknown cooker " + recipe.cooker());

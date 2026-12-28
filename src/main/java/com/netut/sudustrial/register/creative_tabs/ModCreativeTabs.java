@@ -20,6 +20,8 @@ public class ModCreativeTabs {
     public static void register() {
         RegisterTntTab.register();
         RegisterPotionAndFoodTab.register();
+        RegisterThingsTab.register();
+        RegisterMaterialsTab.register();
         RegisterDecorTabs.register();
     }
 

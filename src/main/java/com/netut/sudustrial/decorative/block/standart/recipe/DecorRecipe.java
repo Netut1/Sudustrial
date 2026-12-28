@@ -54,6 +54,14 @@ public sealed interface DecorRecipe {
         return new Grid(count, Collections.unmodifiableList(new ArrayList<>(Arrays.asList(cells))));
     }
 
+    /* Верстак 2×2 из одного предмета, 1 штука. */
+    static Grid square(ItemLike input) {
+        return crafting(1,
+                input, input, null,
+                input, input, null,
+                null, null, null);
+    }
+
     /* Верстак без формы: порядок и расположение не важны. */
     static Shapeless shapeless(int count, ItemLike... ingredients) {
         requirePositive(count);
