@@ -1,5 +1,6 @@
 package com.netut.sudustrial.register.creative_tabs.tab.decor;
 
+import com.netut.sudustrial.decorative.block.standart.DoorDecorBlock;
 import com.netut.sudustrial.decorative.block.standart.PlasterDecorBlock;
 import com.netut.sudustrial.decorative.block.standart.WallpaperDecorBlock;
 import com.netut.sudustrial.register.block.decorative.classic.RegisterDecorBlocks;
@@ -13,6 +14,7 @@ public class RegisterWallTab {
             output -> {
                 RegisterDecorTabs.addByShape(output, WallpaperDecorBlock.values());
                 RegisterDecorTabs.addByShape(output, PlasterDecorBlock.values());
+                RegisterDecorTabs.addByShape(output, DoorDecorBlock.values());
             });
 
     private RegisterWallTab() {}

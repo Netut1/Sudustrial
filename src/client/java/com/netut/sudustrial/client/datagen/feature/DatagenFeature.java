@@ -27,6 +27,9 @@ public interface DatagenFeature {
 
         void dropSlab(Block block);
 
+        // Выпадает только из нижней половины
+        void dropDoor(Block block);
+
         void add(Block block, LootTable.Builder builder);
     }
 

@@ -29,7 +29,7 @@ public sealed interface DecorRecipe {
 
     record Grid(int count, List<ItemLike> cells) implements DecorRecipe {}
 
-    record Shapeless(int count, List<ItemLike> ingredients) implements DecorRecipe {}
+    record Shapeless(int count, List<ItemLike> ingredients, String idSuffix) implements DecorRecipe {}
 
     record Cooking(Cooker cooker, ItemLike input, float experience, int ticks) implements DecorRecipe {}
 
@@ -62,8 +62,21 @@ public sealed interface DecorRecipe {
                 null, null, null);
     }
 
+    /* 8 штук around вокруг center = 8 штук результата. */
+    static Grid ring(ItemLike around, ItemLike center) {
+        return crafting(8,
+                around, around, around,
+                around, center, around,
+                around, around, around);
+    }
+
     /* Верстак без формы: порядок и расположение не важны. */
     static Shapeless shapeless(int count, ItemLike... ingredients) {
+        return shapelessNamed("shapeless", count, ingredients);
+    }
+
+    /* То же со своим окончанием id: нужно, когда у блока несколько рецептов без формы. */
+    static Shapeless shapelessNamed(String idSuffix, int count, ItemLike... ingredients) {
         requirePositive(count);
         if (ingredients.length < 1 || ingredients.length > 9) {
             throw new IllegalArgumentException("shapeless(): ингредиентов должно быть от 1 до 9, передано " + ingredients.length);
@@ -71,7 +84,7 @@ public sealed interface DecorRecipe {
         for (ItemLike ingredient : ingredients) {
             Objects.requireNonNull(ingredient, "shapeless(): ингредиент не может быть null");
         }
-        return new Shapeless(count, List.of(ingredients));
+        return new Shapeless(count, List.of(ingredients), idSuffix);
     }
 
     /* Печь, 200 тиков. */

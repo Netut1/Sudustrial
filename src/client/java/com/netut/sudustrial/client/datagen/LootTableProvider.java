@@ -30,6 +30,11 @@ public class LootTableProvider extends FabricBlockLootSubProvider {
             }
 
             @Override
+            public void dropDoor(Block block) {
+                LootTableProvider.this.add(block, LootTableProvider.this.createDoorTable(block));
+            }
+
+            @Override
             public void add(Block block, LootTable.Builder builder) {
                 LootTableProvider.this.add(block, builder);
             }

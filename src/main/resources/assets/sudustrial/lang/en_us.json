@@ -3217,5 +3217,12 @@
   "item.sudustrial.quarzite_powder": "Quartzite Powder",
   "item.sudustrial.red_granite_powder": "Red Granite Powder",
   "item.sudustrial.rhyolite_powder": "Rhyolite Powder",
-  "item.sudustrial.soapstone_powder": "Soapstone Powder"
+  "item.sudustrial.soapstone_powder": "Soapstone Powder",
+  "block.sudustrial.chiseled_acacia_door": "Chiseled Acacia Door",
+  "block.sudustrial.chiseled_birch_door": "Chiseled Birch Door",
+  "block.sudustrial.chiseled_mangrove_door": "Chiseled Mangrove Door",
+  "block.sudustrial.chiseled_oak_door": "Chiseled Oak Door",
+  "block.sudustrial.chiseled_spruce_door": "Chiseled Spruce Door",
+  "block.sudustrial.leather_lined_chiseled_acacia_door": "Leather Lined Chiseled Acacia Door",
+  "block.sudustrial.white_chiseled_birch_door": "White Chiseled Birch Door"
 }
