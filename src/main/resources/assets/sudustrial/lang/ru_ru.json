@@ -3216,5 +3216,12 @@
   "item.sudustrial.quarzite_powder": "Порошок кварцита",
   "item.sudustrial.red_granite_powder": "Порошок красного гранита",
   "item.sudustrial.rhyolite_powder": "Порошок риолита",
-  "item.sudustrial.soapstone_powder": "Порошок стеатита"
+  "item.sudustrial.soapstone_powder": "Порошок стеатита",
+  "block.sudustrial.chiseled_acacia_door": "Резная акациевая дверь",
+  "block.sudustrial.chiseled_birch_door": "Резная берёзовая дверь",
+  "block.sudustrial.chiseled_mangrove_door": "Резная мангровая дверь",
+  "block.sudustrial.chiseled_oak_door": "Резная дубовая дверь",
+  "block.sudustrial.chiseled_spruce_door": "Резная еловая дверь",
+  "block.sudustrial.leather_lined_chiseled_acacia_door": "Резная акациевая дверь с кожаной обивкой",
+  "block.sudustrial.white_chiseled_birch_door": "Белая резная берёзовая дверь"
 }

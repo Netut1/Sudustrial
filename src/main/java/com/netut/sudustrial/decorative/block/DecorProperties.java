@@ -8,8 +8,11 @@ import com.netut.sudustrial.decorative.block.standart.texture.DecorFaces;
 import com.netut.sudustrial.decorative.block.standart.tool.DecorTool;
 import com.netut.sudustrial.decorative.block.standart.tool.DecorToolLevel;
 import com.netut.sudustrial.decorative.block.standart.variant.DecorVariant;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -32,6 +35,10 @@ import java.util.function.Supplier;
  *       .rotatable()                               // направление (или .rotations(DecorRotation.R0, ...))
  *       .tool(DecorTool.PICKAXE, DecorToolLevel.IRON)   // инструмент и уровень (или .level(...))
  *       .recipe(() -> DecorRecipe.stonecutting(...))    // рецепты, можно несколько
+ *       .cutFrom(() -> Blocks.DIORITE)             // короткие записи: камнерез, ...
+ *       .crackedFrom(...).mossyFrom(...)           // ... треснутый (печь) и замшелый (лиана или мох)
+ *       .pillar("texture_2")                       // ставится по осям, как бревно
+ *       .door(BlockSetType.OAK, Blocks.OAK_DOOR)   // блок - дверь, свойства как у ванильной
  *       .light(8).noCollision(true)                // переопределение значений материала
  *       .vanillaBase(Blocks.STONE)                 // куб уже есть в игре: регистрируются только варианты
  *       .behavior(DecorVariant.SLAB, (base, p) -> ...) // свой класс блока для одного варианта
@@ -60,6 +67,9 @@ public final class DecorProperties {
             new EnumMap<>(DecorVariant.class);
     private @Nullable Block vanillaBase;
     private int looks = 1;
+    private @Nullable String pillarTexture;
+    private @Nullable BlockSetType doorType;
+    private @Nullable Block doorCopy;
 
     private DecorProperties(DecorMaterial material) {
         this.material = material;
@@ -119,6 +129,26 @@ public final class DecorProperties {
     public DecorProperties recipe(Supplier<DecorRecipe> recipe) {
         recipes.add(recipe);
         return this;
+    }
+
+    /* Камнерез: 1 штука из source. */
+    public DecorProperties cutFrom(Supplier<ItemLike> source) {
+        return cutFrom(source, 1);
+    }
+
+    public DecorProperties cutFrom(Supplier<ItemLike> source, int count) {
+        return recipe(() -> DecorRecipe.stonecutting(source.get(), count));
+    }
+
+    /* Печь: треснутый блок из такого же целого. */
+    public DecorProperties crackedFrom(Supplier<ItemLike> source) {
+        return recipe(() -> DecorRecipe.furnace(source.get(), 0.1F));
+    }
+
+    /* Верстак: такой же блок + лиана или блок мха. */
+    public DecorProperties mossyFrom(Supplier<ItemLike> source) {
+        recipe(() -> DecorRecipe.shapelessNamed("from_vine", 1, source.get(), Blocks.VINE));
+        return recipe(() -> DecorRecipe.shapelessNamed("from_moss_block", 1, source.get(), Blocks.MOSS_BLOCK));
     }
 
     public DecorProperties tool(DecorTool tool) {
@@ -192,6 +222,37 @@ public final class DecorProperties {
     public DecorProperties randomLooks(int count) {
         this.looks = count;
         return this;
+    }
+
+    /*
+     * Ставится по трём осям как бревно. Вертикально (сверху или снизу на блок) - обычная текстура,
+     * к боковой грани - sideTexture на всех гранях. Ступени и плиты берут обычную.
+     */
+    public DecorProperties pillar(String sideTexture) {
+        this.pillarTexture = sideTexture;
+        return this;
+    }
+
+    /*
+     * Дверь. Прочность, звук и прочее копируются у vanillaDoor, от материала нужен только инструмент.
+     * Текстуры: block/<id>_top, block/<id>_bottom и item/<id>.
+     */
+    public DecorProperties door(BlockSetType type, Block vanillaDoor) {
+        this.doorType = type;
+        this.doorCopy = vanillaDoor;
+        return this;
+    }
+
+    public @Nullable String pillarTexture() {
+        return pillarTexture;
+    }
+
+    public @Nullable BlockSetType doorType() {
+        return doorType;
+    }
+
+    public boolean isDoor() {
+        return doorType != null;
     }
 
     public int looks() {
@@ -275,6 +336,10 @@ public final class DecorProperties {
     }
 
     public BlockBehaviour.Properties blockProperties() {
+        if (doorCopy != null) {
+            return BlockBehaviour.Properties.ofFullCopy(doorCopy);
+        }
+
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of()
                 .mapColor(material.mapColor())
                 .strength(hardness(), resistance())
@@ -315,6 +380,20 @@ public final class DecorProperties {
             }
             if (!recipes.isEmpty()) {
                 throw invalid(entry, "с vanillaBase нельзя задавать recipe: он заменил бы ванильный рецепт");
+            }
+        }
+
+        if (pillarTexture != null && (isRotatable() || behavior != null || vanillaBase != null
+                || looks > 1 || isTranslucent() || isDoor())) {
+            throw invalid(entry, "pillar работает только с простым непрозрачным кубом");
+        }
+        if (isDoor()) {
+            if (hasVariants || isRotatable() || behavior != null || vanillaBase != null || looks > 1) {
+                throw invalid(entry, "дверь нельзя сочетать с вариантами, поворотом, behavior и vanillaBase");
+            }
+            if (translucent != null || noOcclusion != null || noCollision != null
+                    || light != null || hardness != null || resistance != null) {
+                throw invalid(entry, "свойства двери копируются у ванильной: переопределять их нельзя");
             }
         }
 

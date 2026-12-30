@@ -12,15 +12,18 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 
-/* Кубы с особым blockstate: с плинтусом и со случайным видом. */
+/* Кубы с особым blockstate: с плинтусом, со случайным видом и с осью. */
 final class DecorCubeModels {
     private DecorCubeModels() {}
 
     static boolean handles(DecorEntry entry) {
-        return entry.properties().looks() > 1 || RegisterDecorBlocks.block(entry) instanceof DecorBaseboard;
+        return entry.properties().looks() > 1 || entry.properties().pillarTexture() != null
+                || RegisterDecorBlocks.block(entry) instanceof DecorBaseboard;
     }
 
     static void generate(BlockModelGenerators generator) {
@@ -31,6 +34,8 @@ final class DecorCubeModels {
             Block block = RegisterDecorBlocks.block(entry);
             if (block instanceof DecorBaseboard) {
                 baseboard(generator, entry, block);
+            } else if (entry.properties().pillarTexture() != null) {
+                pillar(generator, entry, block);
             } else {
                 randomLooks(generator, entry, block);
             }
@@ -52,6 +57,24 @@ final class DecorCubeModels {
                 .with(BlockModelGenerators.condition().term(DecorBaseboard.HAS_BASEBOARD, true),
                         BlockModelGenerators.plainVariant(withBoard)));
         generator.registerSimpleItemModel(block, plain);
+    }
+
+    private static void pillar(BlockModelGenerators generator, DecorEntry entry, Block block) {
+        String sideTexture = entry.properties().pillarTexture();
+        // Модель с именем блока - для вертикальной оси, предмета и двойных плит
+        Identifier upright = DatagenUtils.blockId(block);
+        Identifier sideways = DatagenUtils.blockId(sideTexture);
+        cubeAll(generator, upright, entry.id());
+        cubeAll(generator, sideways, sideTexture);
+
+        generator.blockStateOutput.accept(MultiPartGenerator.multiPart(block)
+                .with(BlockModelGenerators.condition().term(RotatedPillarBlock.AXIS, Direction.Axis.Y),
+                        BlockModelGenerators.plainVariant(upright))
+                .with(BlockModelGenerators.condition().term(RotatedPillarBlock.AXIS, Direction.Axis.X),
+                        BlockModelGenerators.plainVariant(sideways))
+                .with(BlockModelGenerators.condition().term(RotatedPillarBlock.AXIS, Direction.Axis.Z),
+                        BlockModelGenerators.plainVariant(sideways)));
+        generator.registerSimpleItemModel(block, upright);
     }
 
     private static void randomLooks(BlockModelGenerators generator, DecorEntry entry, Block block) {

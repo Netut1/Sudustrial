@@ -4,6 +4,7 @@ import com.netut.sudustrial.Sudustrial;
 import com.netut.sudustrial.decorative.block.DecorCatalog;
 import com.netut.sudustrial.decorative.block.DecorEntry;
 import com.netut.sudustrial.decorative.block.DecorProperties;
+import com.netut.sudustrial.decorative.block.standart.door.DecorDoorBlock;
 import com.netut.sudustrial.decorative.block.standart.rotation.DecorRotatedBlock;
 import com.netut.sudustrial.decorative.block.standart.rotation.DecorRotation;
 import com.netut.sudustrial.decorative.block.standart.variant.DecorVariant;
@@ -13,9 +14,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -24,6 +28,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 public final class RegisterDecorBlocks {
@@ -40,7 +45,8 @@ public final class RegisterDecorBlocks {
             Block vanillaBase = properties.vanillaBase();
             Block base = vanillaBase != null
                     ? vanillaBase
-                    : register(entry.id(), baseFactory(properties), properties.blockProperties());
+                    : register(entry.id(), baseFactory(properties), properties.blockProperties(),
+                            properties.isDoor() ? DoubleHighBlockItem::new : BlockItem::new);
             BASE.put(entry, base);
 
             Map<DecorVariant, Block> variants = new EnumMap<>(DecorVariant.class);
@@ -48,7 +54,7 @@ public final class RegisterDecorBlocks {
                 var behavior = properties.variantBehavior(variant);
                 variants.put(variant, register(entry.id() + variant.suffix(),
                         p -> behavior != null ? behavior.apply(base, p) : variant.create(base, p),
-                        variant.properties(base)));
+                        variant.properties(base), BlockItem::new));
             }
             VARIANTS.put(entry, variants);
         }
@@ -127,6 +133,13 @@ public final class RegisterDecorBlocks {
     }
 
     private static Function<BlockBehaviour.Properties, ? extends Block> baseFactory(DecorProperties properties) {
+        BlockSetType doorType = properties.doorType();
+        if (doorType != null) {
+            return p -> new DecorDoorBlock(doorType, p);
+        }
+        if (properties.pillarTexture() != null) {
+            return RotatedPillarBlock::new;
+        }
         if (properties.isRotatable()) {
             Set<DecorRotation> rotations = properties.rotations();
             return p -> new DecorRotatedBlock(p, rotations);
@@ -147,13 +160,14 @@ public final class RegisterDecorBlocks {
     }
 
     private static Block register(String name, Function<BlockBehaviour.Properties, ? extends Block> factory,
-                                  BlockBehaviour.Properties props) {
+                                  BlockBehaviour.Properties props,
+                                  BiFunction<Block, Item.Properties, ? extends Item> itemFactory) {
         Identifier id = Identifier.fromNamespaceAndPath(Sudustrial.MOD_ID, name);
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
 
         Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, factory.apply(props.setId(blockKey)));
-        Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties().setId(itemKey)));
+        Registry.register(BuiltInRegistries.ITEM, itemKey, itemFactory.apply(block, new Item.Properties().setId(itemKey)));
         return block;
     }
 }

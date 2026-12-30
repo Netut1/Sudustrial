@@ -42,8 +42,8 @@ public final class DecorativeFeature extends DefinitionFeature {
 
             if (properties.vanillaBase() != null) {
                 // Куб ванильный: ни модели, ни предмета, ни лута для него не генерируем
-            } else if (DecorCubeModels.handles(entry)) {
-                // Плинтус или случайный вид: модель в blockModels(), лут в loot()
+            } else if (properties.isDoor() || DecorCubeModels.handles(entry)) {
+                // Дверь, плинтус, случайный вид или ось: модель в blockModels(), лут в loot()
             } else if (properties.isRotatable()) {
                 result.add(new BlockDefinition(base, BlockModelType.ROTATED_FULL_BLOCK, textures));
             } else {
@@ -78,6 +78,12 @@ public final class DecorativeFeature extends DefinitionFeature {
         DecorCubeModels.generate(generator);
         VerticalSlabModels.generate(generator);
         VerticalStairsModels.generate(generator);
+
+        for (DecorEntry entry : DecorCatalog.all()) {
+            if (entry.properties().isDoor()) {
+                generator.createDoor(RegisterDecorBlocks.block(entry));
+            }
+        }
     }
 
     @Override
@@ -87,6 +93,9 @@ public final class DecorativeFeature extends DefinitionFeature {
         for (DecorEntry entry : DecorCatalog.all()) {
             if (DecorCubeModels.handles(entry)) {
                 loot.dropSelf(RegisterDecorBlocks.block(entry));
+            }
+            if (entry.properties().isDoor()) {
+                loot.dropDoor(RegisterDecorBlocks.block(entry));
             }
             if (entry.has(DecorVariant.VERTICAL_SLAB)) {
                 loot.dropSlab(RegisterDecorBlocks.verticalSlab(entry));
@@ -140,6 +149,9 @@ public final class DecorativeFeature extends DefinitionFeature {
             TagKey<Block> levelTag = levelTag(properties.level());
 
             for (Block block : RegisterDecorBlocks.all(entry)) {
+                if (properties.isDoor()) {
+                    tags.add(BlockTags.WOODEN_DOORS, block);
+                }
                 if (toolTag != null) {
                     tags.add(toolTag, block);
                 }

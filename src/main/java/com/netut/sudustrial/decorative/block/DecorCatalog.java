@@ -22,6 +22,7 @@ public final class DecorCatalog {
         Collections.addAll(entries, IndustrialDecorBlock.values());
         Collections.addAll(entries, StoneDecorBlock.values());
         Collections.addAll(entries, WornConcreteDecorBlock.values());
+        Collections.addAll(entries, DoorDecorBlock.values());
         ALL = Collections.unmodifiableList(entries);
     }
 

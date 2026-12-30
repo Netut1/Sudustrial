@@ -98,7 +98,7 @@ final class DecorRecipes {
         for (Item item : unlockers) {
             builder.unlockedBy("has_" + path(item), has(item));
         }
-        builder.save(output, key(path(result) + "_shapeless"));
+        builder.save(output, key(path(result) + "_" + recipe.idSuffix()));
     }
 
     private static void cooking(RecipeOutput output, Item result, DecorRecipe.Cooking recipe, String group, RecipeCategory category) {

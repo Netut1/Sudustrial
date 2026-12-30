@@ -8,6 +8,7 @@ import com.netut.sudustrial.decorative.block.standart.rotation.DecorRotation;
 import com.netut.sudustrial.decorative.block.standart.texture.DecorFaces;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 import static com.netut.sudustrial.register.block.decorative.classic.RegisterDecorBlocks.block;
@@ -105,7 +106,8 @@ public enum RoadDecorBlock implements DecorEntry {
                     block(ASPHALT), block(ASPHALT), block(ASPHALT)))),
     ASPHALT_MANHOLE(DecorMaterial.CONCRETE.props().allVariants().faces(DecorFaces.onlyTop("asphalt_manhole", "asphalt"))
             .recipe(() -> DecorRecipe.stonecutting(block(ASPHALT_POTHOLE), 1))),
-    DIRT_ROAD(DecorMaterial.DIRT.props().allVariants());
+    DIRT_ROAD(DecorMaterial.DIRT.props().allVariants()
+            .recipe(() -> DecorRecipe.shapeless(2, Blocks.DIRT, own("ASPHALT"))));
 
     private final DecorProperties properties;
 
@@ -116,5 +118,9 @@ public enum RoadDecorBlock implements DecorEntry {
     @Override
     public DecorProperties properties() {
         return properties;
+    }
+
+    private static Block own(String name) {
+        return block(valueOf(name));
     }
 }
