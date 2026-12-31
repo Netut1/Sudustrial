@@ -11,6 +11,7 @@
   "soviet_architecture_tab.sudustrial": "Sudustrial  Asphalt and Metal",
   "block.sudustrial.po_2_panel": "PO-2 Fence Panel",
   "item.sudustrial.po_2_panel": "PO-2 Fence Panel",
+
   "block.sudustrial.jump_boost_tnt_tier_1": "Jump Boost TNT",
   "item.sudustrial.jump_boost_tnt_tier_1": "Jump Boost TNT",
   "block.sudustrial.jump_boost_tnt_tier_2": "Jump Boost TNT II",
@@ -3223,5 +3224,6 @@
   "block.sudustrial.chiseled_oak_door": "Chiseled Oak Door",
   "block.sudustrial.chiseled_spruce_door": "Chiseled Spruce Door",
   "block.sudustrial.leather_lined_chiseled_acacia_door": "Leather Lined Chiseled Acacia Door",
-  "block.sudustrial.white_chiseled_birch_door": "White Chiseled Birch Door"
+  "block.sudustrial.white_chiseled_birch_door": "White Chiseled Birch Door",
+  "entity.sudustrial.fox_girl": "Fox Girl"
 }
