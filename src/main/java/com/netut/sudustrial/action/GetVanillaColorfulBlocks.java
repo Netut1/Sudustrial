@@ -26,6 +26,48 @@ public class GetVanillaColorfulBlocks {
         };
     }
 
+    public static Block getVanillaConcreteSlab(DyeColor color) {
+        return switch (color) {
+            case WHITE -> Blocks.CONCRETE_SLAB.white();
+            case ORANGE -> Blocks.CONCRETE_SLAB.orange();
+            case MAGENTA -> Blocks.CONCRETE_SLAB.magenta();
+            case LIGHT_BLUE -> Blocks.CONCRETE_SLAB.lightBlue();
+            case YELLOW -> Blocks.CONCRETE_SLAB.yellow();
+            case LIME -> Blocks.CONCRETE_SLAB.lime();
+            case PINK -> Blocks.CONCRETE_SLAB.pink();
+            case GRAY -> Blocks.CONCRETE_SLAB.gray();
+            case LIGHT_GRAY -> Blocks.CONCRETE_SLAB.lightGray();
+            case CYAN -> Blocks.CONCRETE_SLAB.cyan();
+            case PURPLE -> Blocks.CONCRETE_SLAB.purple();
+            case BLUE -> Blocks.CONCRETE_SLAB.blue();
+            case BROWN -> Blocks.CONCRETE_SLAB.brown();
+            case GREEN -> Blocks.CONCRETE_SLAB.green();
+            case RED -> Blocks.CONCRETE_SLAB.red();
+            case BLACK -> Blocks.CONCRETE_SLAB.black();
+        };
+    }
+
+    public static Block getVanillaConcreteStair(DyeColor color) {
+        return switch (color) {
+            case WHITE -> Blocks.CONCRETE_STAIRS.white();
+            case ORANGE -> Blocks.CONCRETE_STAIRS.orange();
+            case MAGENTA -> Blocks.CONCRETE_STAIRS.magenta();
+            case LIGHT_BLUE -> Blocks.CONCRETE_STAIRS.lightBlue();
+            case YELLOW -> Blocks.CONCRETE_STAIRS.yellow();
+            case LIME -> Blocks.CONCRETE_STAIRS.lime();
+            case PINK -> Blocks.CONCRETE_STAIRS.pink();
+            case GRAY -> Blocks.CONCRETE_STAIRS.gray();
+            case LIGHT_GRAY -> Blocks.CONCRETE_STAIRS.lightGray();
+            case CYAN -> Blocks.CONCRETE_STAIRS.cyan();
+            case PURPLE -> Blocks.CONCRETE_STAIRS.purple();
+            case BLUE -> Blocks.CONCRETE_STAIRS.blue();
+            case BROWN -> Blocks.CONCRETE_STAIRS.brown();
+            case GREEN -> Blocks.CONCRETE_STAIRS.green();
+            case RED -> Blocks.CONCRETE_STAIRS.red();
+            case BLACK -> Blocks.CONCRETE_STAIRS.black();
+        };
+    }
+
     public static Block getVanillaConcretePowder(DyeColor color) {
         return switch (color) {
             case WHITE -> Blocks.CONCRETE_POWDER.white();

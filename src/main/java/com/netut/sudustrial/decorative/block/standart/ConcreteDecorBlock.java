@@ -1,5 +1,6 @@
 package com.netut.sudustrial.decorative.block.standart;
 
+import com.netut.sudustrial.action.GetVanillaColorfulBlocks;
 import com.netut.sudustrial.concrete.ConcretePowderSlabBlock;
 import com.netut.sudustrial.concrete.ConcretePowderStairBlock;
 import com.netut.sudustrial.concrete.ConcretePowderVerticalSlabBlock;
@@ -73,7 +74,6 @@ public enum ConcreteDecorBlock implements DecorEntry {
     private static DecorProperties concrete(DyeColor color) {
         return DecorMaterial.CONCRETE.props()
                 .vanillaBase(getVanillaConcrete(color))
-                .stairs().slab()                        // в 26.3 появляются в ванили
                 .verticalSlab().verticalStairs();
     }
 
@@ -83,9 +83,9 @@ public enum ConcreteDecorBlock implements DecorEntry {
                 .allVariants()
                 // Во что затвердевает каждая форма. В 26.3 ступени и плиту заменить на ванильные
                 .behavior(DecorVariant.STAIRS, (base, p) ->
-                        new ConcretePowderStairBlock(stairs(hard), base.defaultBlockState(), p))
+                        new ConcretePowderStairBlock(GetVanillaColorfulBlocks.getVanillaConcreteStair(color), base.defaultBlockState(), p))
                 .behavior(DecorVariant.SLAB, (base, p) ->
-                        new ConcretePowderSlabBlock(slab(hard), p))
+                        new ConcretePowderSlabBlock(GetVanillaColorfulBlocks.getVanillaConcreteSlab(color), p))
                 .behavior(DecorVariant.VERTICAL_SLAB, (base, p) ->
                         new ConcretePowderVerticalSlabBlock(verticalSlab(hard), p))
                 .behavior(DecorVariant.VERTICAL_STAIRS, (base, p) ->

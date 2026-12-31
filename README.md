@@ -1,71 +1,64 @@
-<img src="src/main/resources/assets/sudustrial/icon.png" width="512" alt="Sudustrial Icon">
+![Sudustrial](src/main/resources/assets/sudustrial/icon.png)
 
 # Sudustrial
 
-|[ CurseForge ](https://www.curseforge.com/minecraft/mc-mods/sudustrial)|[ Modrinth ](https://modrinth.com/mod/sudustrial)|[ Minecraft Inside ](https://minecraft-inside.ru/abyss/195686-sudustrial.html)|
-
-This mod is built on Fabric. 
-It was created to experiment with various game mechanics and offers a way to expand the 
-gameplay experience.
-
-## Table of Contents
-+ Gratitude
-+ Overview
-+ Requirements
-+ Installation
-
-## Gratitude
-Thanks to all the creators of these mods for their implementation ideas and texture references.
-+ RussianBlocks - VARJAGS
-+ SovietBalbescraft - BalbesMods
-+ New-Soviet-Era - Andrew_7_1 (Ethyl)
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/sudustrial) | [Modrinth](https://modrinth.com/mod/sudustrial) | [GitHub](https://github.com/Netut1/Sudustrial)
 
 ## Overview
-A Fabric mod for Minecraft built around one idea: make something interesting. It's a party of
-different mechanics, their overrides and surprises.
 
-### The TNT system
-#### Description
-By creating dynamite and discovering the beauty of destruction, you will unlock mysterious patterns.
-As you explore the dark corners of these worlds, you will uncover the majestic secrets of this 
-power—ranging from the simple truth of total destruction to the act of creation or the revealing of 
-hidden things, from summoning to enchantment. Continuing your exploration, you will eventually witness 
-true might: you will come face to face with the Core. Seizing it—and paying a heavy price—will grant you 
-incomparable power, but it will also force you to confront the danger involved. Will you master this power 
-and reclaim your former life, or will you falter halfway? The choice is yours alone.
+Sudustrial is a Fabric mod for Minecraft focused on experimenting with gameplay mechanics and introducing new ways to interact with the game.
 
-#### Overview
-Sudustrial adds a single custom TNT entity that behaves completely differently depending on what 
-block triggered it. Instead of dozens of unrelated explosive block classes, every variant — from 
-a firework-quiet Party TNT to a Nuclear TNT, each with its own explosion algorithm tuned for 
-what it's supposed to do:
-+ Terraform the world into a theme,
-+ Spawn mobs,
-+ Buff or debuff everyone nearby
-+ Mining,
-+ Just blow up,
-+ And Nuke the world up!
+The mod currently features:
 
-More than forty different types of TNT with ten tier each other. The ten highest tiers of nearly 
-every TNT type can make bigger BOOM.
+- **TNT System** — over 40 different TNT types with unique explosion behaviors and multiple power tiers.
+- **Potion System** — a special cauldron that allows combining up to four different potion effects.
+- **Decorative Block System** — an extensible collection of decorative blocks and their variants.
 
-### The Potion System
-#### Description
+## Versions
 
-You always need plenty of potions, and you’ve always had to choose between resources and the potions themselves. 
-But what if the knowledge of alchemy wasn't just about brewing, but also about mixing? By mastering the witch's 
-craft, you can now learn not only to create potions, which isn't difficult, but also to combine them.
-#### Overview
-Sudustrial adds a special cauldron for mixing potions. This allows you to combine up to four different 
-types of effects into a single potion. The rest is entirely up to you, your resources, and your imagination.
+### 1.0.0
 
-## Requirements
-+ Minecraft 26.3
-+ Fabric Loader 0.19.5
-+ Fabric API 0.160.0+26.3 or upper
+**Added:**
+- Initial release of Sudustrial.
+- TNT system - 40 new types of TNT with 10 tiers, party tnt, nuclear tnt and antidote.
+
+**Dependencies:**
+- Minecraft 26.3
+- Fabric Loader 0.19.5
+- Fabric API 0.160.0+26.2 or newer
+
+### 1.1.0
+
+**Added:**
+- Potion mixing system - now you can mix up to 4 potion effects into one bottle.
+
+**Dependencies:**
+- Minecraft 26.3
+- Fabric Loader 0.19.5
+- Fabric API 0.160.0+26.2 or newer
+
+### 1.2.0
+
+**Added:**
+- Decorative block system — a unified system for creating and managing decorative blocks and their variants.
+
+**Dependencies:**
+- Minecraft 26.3
+- Fabric Loader 0.19.5
+- Fabric API 0.160.0+26.2 or newer
 
 ## Installation
-1. Install Fabric Loader for Minecraft 26.2.
-2. Download and install Fabric API.
-3. Drop the Sudustrial .jar into your mods' folder.
-4. Launch the game.
+
+1. Install Fabric Loader for the required Minecraft version.
+2. Install the required Fabric API version.
+3. Download the desired Sudustrial release.
+4. Place the `.jar` file into your Minecraft `mods` folder.
+5. Launch the game.
+
+## Gratitude
+
+Thanks to the creators of these mods for their implementation ideas and texture references:
+
+- RussianBlocks — VARJAGS
+- SovietBalbescraft — BalbesMods
+- New-Soviet-Era — Andrew_7_1 (Ethyl)
