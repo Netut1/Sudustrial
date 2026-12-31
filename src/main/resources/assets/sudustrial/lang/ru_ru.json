@@ -3223,5 +3223,6 @@
   "block.sudustrial.chiseled_oak_door": "Резная дубовая дверь",
   "block.sudustrial.chiseled_spruce_door": "Резная еловая дверь",
   "block.sudustrial.leather_lined_chiseled_acacia_door": "Резная акациевая дверь с кожаной обивкой",
-  "block.sudustrial.white_chiseled_birch_door": "Белая резная берёзовая дверь"
+  "block.sudustrial.white_chiseled_birch_door": "Белая резная берёзовая дверь",
+  "entity.sudustrial.fox_girl": "Лиса-девочка"
 }
