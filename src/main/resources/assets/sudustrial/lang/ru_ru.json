@@ -3224,5 +3224,11 @@
   "block.sudustrial.chiseled_spruce_door": "Резная еловая дверь",
   "block.sudustrial.leather_lined_chiseled_acacia_door": "Резная акациевая дверь с кожаной обивкой",
   "block.sudustrial.white_chiseled_birch_door": "Белая резная берёзовая дверь",
-  "entity.sudustrial.fox_girl": "Лиса-девочка"
+  "entity.sudustrial.fox_girl": "Китцуне-тян",
+  "item.sudustrial.sweet_berries_juice": "Ягодный сок",
+  "message.sudustrial.fox_girl.baby": "Лисят приручить нельзя",
+  "message.sudustrial.fox_girl.no_space": "Здесь слишком тесно",
+  "message.sudustrial.fox_girl.mode.wander": "%s: гуляет",
+  "message.sudustrial.fox_girl.mode.follow": "%s: идёт за вами",
+  "message.sudustrial.fox_girl.mode.sit": "%s: сидит"
 }

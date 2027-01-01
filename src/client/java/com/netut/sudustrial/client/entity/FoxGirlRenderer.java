@@ -7,6 +7,7 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
+import org.jspecify.annotations.NonNull;
 
 public class FoxGirlRenderer extends MobRenderer<FoxGirlEntity, FoxGirlRenderState, FoxGirlModel> {
     public static final ModelLayerLocation LAYER = new ModelLayerLocation(
@@ -25,17 +26,20 @@ public class FoxGirlRenderer extends MobRenderer<FoxGirlEntity, FoxGirlRenderSta
     }
 
     @Override
+    @NonNull
     public FoxGirlRenderState createRenderState() {
         return new FoxGirlRenderState();
     }
 
     @Override
-    public void extractRenderState(FoxGirlEntity entity, FoxGirlRenderState state, float partialTick) {
+    public void extractRenderState(@NonNull FoxGirlEntity entity, @NonNull FoxGirlRenderState state, float partialTick) {
         super.extractRenderState(entity, state, partialTick);
         state.variant = entity.getVariant();
+        state.sitting = entity.isInSittingPose();
     }
 
     @Override
+    @NonNull
     public Identifier getTextureLocation(FoxGirlRenderState state) {
         return switch (state.variant) {
             case CLASSIC -> CLASSIC;
@@ -44,7 +48,7 @@ public class FoxGirlRenderer extends MobRenderer<FoxGirlEntity, FoxGirlRenderSta
     }
 
     @Override
-    protected void scale(FoxGirlRenderState state, PoseStack poseStack) {
+    protected void scale(@NonNull FoxGirlRenderState state, PoseStack poseStack) {
         poseStack.scale(SCALE, SCALE, SCALE);
     }
 }
