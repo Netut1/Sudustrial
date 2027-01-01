@@ -17,8 +17,11 @@ import static com.netut.sudustrial.client.datagen.core.DatagenUtils.path;
 
 public class RecipeVariants {
     private static final List<String> RING = List.of("###", "#&#", "###");
+    private static final List<String> RING_LITTLE = List.of(" # ", "#&#", " # ");
     private static final List<String> SQUARE = List.of("###", "###", "###");
+    private static final List<String> SQUARE_LITTLE = List.of("##", "##");
     private static final List<String> GRID = List.of("ABC", "DEF", "GHI");
+    private static final List<String> PAIR = List.of("##");
 
     private final RecipeProvider provider;
     private final RecipeOutput output;
@@ -50,8 +53,23 @@ public class RecipeVariants {
         save(group, result, 1, RING, keys, List.of(ring));
     }
 
+    public void ring_little(@Nullable String group, Item result, Item ring, Item center) {
+        Map<Character, Item> keys = new LinkedHashMap<>();
+        keys.put('#', ring);
+        keys.put('&', center);
+        save(group, result, 1, RING_LITTLE, keys, List.of(ring));
+    }
+
     public void compress(@Nullable String group, Item result, Item input) {
         shaped(group, result, 1, input, SQUARE);
+    }
+
+    public void compress_little(@Nullable String group, Item result, Item input) {
+        shaped(group, result, 1, input, SQUARE_LITTLE);
+    }
+
+    public void compress_pair(@Nullable String group, Item result, Item input) {
+        shaped(group, result, 1, input, PAIR);
     }
 
     public void chain(String group, List<Item> items) {
@@ -61,6 +79,30 @@ public class RecipeVariants {
 
         for (int i = 1; i < items.size(); i++) {
             compress(group, items.get(i), items.get(i - 1));
+        }
+    }
+
+    public void hybrid_chain(String group, List<Item> items, int splitTierIndex) {
+        if (items.size() < 2) {
+            throw new IllegalArgumentException("Recipe chain needs at least 2 items, group: " + group);
+        }
+
+        for (int i = 1; i < items.size(); i++) {
+            if (i <= splitTierIndex) {
+                compress_pair(group, items.get(i), items.get(i - 1));
+            } else {
+                compress_little(group, items.get(i), items.get(i - 1));
+            }
+        }
+    }
+
+    public void chain_little(String group, List<Item> items) {
+        if (items.size() < 2) {
+            throw new IllegalArgumentException("Recipe chain needs at least 2 items, group: " + group);
+        }
+
+        for (int i = 1; i < items.size(); i++) {
+            compress_little(group, items.get(i), items.get(i - 1));
         }
     }
 

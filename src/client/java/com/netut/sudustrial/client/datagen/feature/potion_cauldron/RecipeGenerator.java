@@ -13,13 +13,12 @@ final class RecipeGenerator {
 
     static void generate(RecipeProvider provider, RecipeOutput output) {
         provider.shaped(RecipeCategory.MISC, RegisterPotionCauldron.POTION_CAULDRON_ITEM, 1)
-                .pattern("@$@")
+                .pattern("% %")
                 .pattern("%#%")
-                .pattern(" @ ")
+                .pattern("%@%")
                 .define('#', Items.CAULDRON)
                 .define('%', Items.LAPIS_LAZULI)
-                .define('@', Items.MAGMA_CREAM)
-                .define('$', Items.AMETHYST_SHARD)
+                .define('@', Items.AMETHYST_SHARD)
                 .unlockedBy("has_cauldron", has(Items.CAULDRON))
                 .save(output);
     }

@@ -23,6 +23,11 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+	runs {
+		client {
+			programArguments.addAll("--username", "Netut1")
+		}
+	}
 }
 
 fabricApi {

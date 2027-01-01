@@ -51,12 +51,12 @@ final class RecipeGenerator {
         tiers.add(Items.TNT);
         tiers.addAll(tiers(catalog, STANDARD, 2));
 
-        recipes.chain("tnt", tiers);
+        recipes.hybrid_chain("tnt", tiers, 4);
     }
 
     private static void generateFamily(RecipeVariants recipes, TntCatalog catalog, TntFamilies.Family family) {
-        recipes.ring(family.base(), catalog.item(family.base(), 1), family.ingredient(), Items.TNT);
-        recipes.chain(family.base(), tiers(catalog, family.base(), 1));
+        recipes.ring_little(family.base(), catalog.item(family.base(), 1), family.ingredient(), Items.TNT);
+        recipes.hybrid_chain(family.base(), tiers(catalog, family.base(), 1), 4);
     }
 
     private static void generateParty(RecipeVariants recipes, TntCatalog catalog) {
